@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Nutrition Month: Soul Arena Defense</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-color:#0c0d14; --panel-bg:#141724; --panel-border:#29304a;
+  --accent-green:#39ff14; --accent-blue:#00f0ff; --accent-orange:#ff9900;
+  --accent-red:#ff3366; --accent-purple:#bd5af2; --accent-gold:#ffd700;
+  --text-color:#e2e8f0; --text-dim:#718096;
+  --font-arcade:'Press Start 2P',monospace; --font-main:'Rajdhani',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none}
+body{
+  background-color:var(--bg-color);
+  background-image:radial-gradient(rgba(18,24,45,.8) 0%,rgba(12,13,20,1) 100%),
+    linear-gradient(rgba(255,255,255,.01) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.01) 1px,transparent 1px);
+  background-size:100% 100%,40px 40px,40px 40px;
+  color:var(--text-color);font-family:var(--font-main);font-size:18px;
+  min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;
+}
+header{background:linear-gradient(180deg,rgba(20,23,36,.95) 0%,rgba(20,23,36,.7) 100%);
+  border-bottom:2px solid var(--panel-border);padding:15px 30px;display:flex;
+  justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.logo-container{display:flex;align-items:center;gap:15px}
+.logo-icon{width:40px;height:40px;background:radial-gradient(circle,var(--accent-green) 20%,transparent 70%);
+  border:3px solid var(--accent-blue);border-radius:50%;position:relative;
+  box-shadow:0 0 15px var(--accent-blue);animation:pulse-glow 2s infinite alternate}
+.logo-icon::after{content:'';position:absolute;top:5px;left:5px;width:10px;height:10px;background:#fff;border-radius:50%}
+@keyframes pulse-glow{from{box-shadow:0 0 10px var(--accent-blue);transform:scale(.95)}
+  to{box-shadow:0 0 20px var(--accent-green),0 0 30px var(--accent-blue);transform:scale(1.05)}}
+.title-area h1{font-family:var(--font-arcade);font-size:16px;color:#fff;
+  text-shadow:0 0 8px var(--accent-blue),0 0 15px var(--accent-green);letter-spacing:1px}
+.title-area p{font-size:14px;color:var(--text-dim);letter-spacing:1px;margin-top:4px}
+/* account chip in header */
+.account-chip{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.35);
+  border:2px solid var(--panel-border);border-radius:12px;padding:8px 14px}
+.avatar{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;background:rgba(57,255,20,.08);border:1px solid var(--accent-green)}
+.acct-meta{line-height:1.25}
+.acct-name{font-family:var(--font-arcade);font-size:11px;color:var(--accent-green)}
+.acct-sub{font-size:13px;color:var(--text-dim)}
+.acct-credits{font-family:var(--font-arcade);font-size:10px;color:var(--accent-gold);
+  background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.35);padding:6px 8px;border-radius:6px}
+.header-credits{text-align:right}
+.header-credits .dev-label{font-size:11px;color:var(--text-dim);text-transform:uppercase;font-family:var(--font-arcade)}
+.header-credits .dev-name{font-size:20px;font-weight:700;color:var(--accent-green);
+  text-shadow:0 0 5px rgba(57,255,20,.5);letter-spacing:1.5px}
+main{display:grid;grid-template-columns:330px 1fr 350px;gap:20px;padding:20px;flex-grow:1;
+  max-width:1800px;margin:0 auto;width:100%}
+.sidebar{background-color:var(--panel-bg);border:2px solid var(--panel-border);border-radius:12px;
+  padding:20px;display:flex;flex-direction:column;gap:20px;box-shadow:0 10px 30px rgba(0,0,0,.4);
+  max-height:calc(100vh - 120px);overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-track{background:rgba(0,0,0,.1)}
+.sidebar::-webkit-scrollbar-thumb{background:var(--panel-border);border-radius:3px}
+.sidebar::-webkit-scrollbar-thumb:hover{background:var(--accent-blue)}
+.panel-title{font-family:var(--font-arcade);font-size:12px;color:var(--accent-blue);
+  border-bottom:2px dashed var(--panel-border);padding-bottom:10px;margin-bottom:10px;
+  display:flex;align-items:center;gap:10px}
+.objective-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.objective-item{background-color:rgba(0,0,0,.2);border-left:3px solid var(--accent-orange);
+  padding:10px 12px;border-radius:0 8px 8px 0;font-size:15px;transition:all .2s}
+.objective-item:hover{transform:translateX(3px);background-color:rgba(255,153,0,.05)}
+.objective-item.completed{border-left-color:var(--accent-green);background-color:rgba(57,255,20,.05);color:var(--text-dim)}
+.objective-item.completed .objective-title{text-decoration:line-through}
+.objective-title{font-weight:700;font-size:15px;color:#fff;margin-bottom:3px;display:flex;justify-content:space-between;gap:8px}
+.objective-desc{font-size:13px;color:var(--text-dim);line-height:1.4}
+.obj-reward{font-family:var(--font-arcade);font-size:8px;color:var(--accent-gold);
+  background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);padding:3px 5px;border-radius:4px;white-space:nowrap}
+.objective-item.completed .obj-reward{color:var(--accent-green);border-color:rgba(57,255,20,.4);background:rgba(57,255,20,.1)}
+.credit-summary{display:flex;justify-content:space-between;align-items:center;margin-top:12px;
+  background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.25);border-radius:8px;padding:10px 12px}
+.credit-summary .label{font-family:var(--font-arcade);font-size:9px;color:var(--accent-gold)}
+.credit-summary .value{font-family:var(--font-arcade);font-size:12px;color:#fff}
+.cheat-panel{background:linear-gradient(135deg,rgba(189,90,242,.1) 0%,rgba(20,23,36,.5) 100%);
+  border:2px solid var(--accent-purple);border-radius:10px;padding:15px;display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 4px 15px rgba(189,90,242,.15)}
+.cheat-title{font-family:var(--font-arcade);font-size:11px;color:var(--accent-purple);
+  text-shadow:0 0 5px rgba(189,90,242,.5);display:flex;align-items:center;justify-content:space-between;gap:8px;
+  border-bottom:1px solid rgba(189,90,242,.3);padding-bottom:8px}
+.cheat-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.cheat-toggle-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;
+  background-color:rgba(0,0,0,.3);padding:8px 10px;border-radius:6px;border:1px solid rgba(189,90,242,.15);
+  cursor:pointer;transition:all .15s}
+.cheat-toggle-row:hover{border-color:var(--accent-purple);background-color:rgba(189,90,242,.05)}
+.cheat-label{font-weight:600;color:#d1d5db}
+.cheat-status{font-family:var(--font-arcade);font-size:9px;color:var(--text-dim);background-color:#111;
+  padding:3px 6px;border-radius:4px;text-transform:uppercase}
+.cheat-status.active{color:var(--accent-purple);text-shadow:0 0 8px var(--accent-purple);background-color:rgba(189,90,242,.15)}
+.cheat-btn{font-family:var(--font-arcade);font-size:9px;color:#fff;background-color:rgba(189,90,242,.2);
+  border:1px solid var(--accent-purple);padding:8px;border-radius:6px;cursor:pointer;transition:all .15s;text-align:center}
+.cheat-btn:hover{background-color:rgba(189,90,242,.4);transform:translateY(-1px);box-shadow:0 2px 10px rgba(189,90,242,.3)}
+.cheat-btn:active{transform:translateY(1px)}
+.cheat-warning{font-size:12px;color:var(--accent-orange);line-height:1.4;background:rgba(255,153,0,.07);
+  border:1px dashed rgba(255,153,0,.35);border-radius:6px;padding:8px}
+.code-input{width:100%;background:#0a0b12;border:1px solid var(--accent-purple);color:var(--accent-purple);
+  font-family:var(--font-arcade);font-size:9px;padding:9px;border-radius:6px;outline:none;user-select:text}
+.controls-card{background-color:rgba(0,0,0,.3);border:1px solid var(--panel-border);border-radius:8px;padding:12px}
+.control-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:14px;
+  border-bottom:1px solid rgba(255,255,255,.03)}
+.control-row:last-child{border-bottom:none}
+.control-key{font-family:var(--font-arcade);font-size:10px;background-color:var(--panel-border);color:#fff;
+  padding:4px 8px;border-radius:4px;border-bottom:2px solid #1a1e30;box-shadow:0 2px 0 rgba(0,0,0,.5)}
+.codex-grid{display:flex;flex-direction:column;gap:10px}
+.codex-item{display:flex;align-items:center;gap:12px;background-color:rgba(0,0,0,.2);
+  border:1px solid var(--panel-border);padding:8px 12px;border-radius:8px;cursor:pointer;transition:all .2s}
+.codex-item:hover{border-color:var(--accent-blue);background-color:rgba(0,240,255,.03);transform:translateY(-2px)}
+.codex-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;
+  background-color:rgba(255,255,255,.05);font-size:24px;box-shadow:inset 0 0 8px rgba(255,255,255,.1)}
+.codex-info{flex-grow:1}
+.codex-name{font-weight:700;font-size:15px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.codex-stat-tag{font-family:var(--font-arcade);font-size:8px;padding:2px 5px;border-radius:3px}
+.tag-heal{background-color:rgba(57,255,20,.15);color:var(--accent-green)}
+.tag-pierce{background-color:rgba(255,153,0,.15);color:var(--accent-orange)}
+.tag-aoe{background-color:rgba(0,240,255,.15);color:var(--accent-blue)}
+.tag-boom{background-color:#ff336622;color:var(--accent-red)}
+.codex-desc{font-size:12px;color:var(--text-dim);margin-top:2px;line-height:1.3}
+/* leaderboard */
+.lb-table{display:flex;flex-direction:column;gap:6px}
+.lb-row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;
+  background:rgba(0,0,0,.25);border:1px solid var(--panel-border);border-radius:8px;padding:8px 10px}
+.lb-row.me{border-color:var(--accent-green);background:rgba(57,255,20,.06)}
+.lb-rank{font-family:var(--font-arcade);font-size:10px;color:var(--accent-gold);text-align:center}
+.lb-name{font-weight:700;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-sub{font-size:12px;color:var(--text-dim)}
+.lb-score{font-family:var(--font-arcade);font-size:10px;color:var(--accent-blue);text-align:right}
+.lb-empty{font-size:14px;color:var(--text-dim);font-style:italic;padding:8px}
+.center-column{display:flex;flex-direction:column;gap:15px;align-items:center}
+.game-viewport-container{width:100%;position:relative;background-color:#08090d;border:4px solid var(--panel-border);
+  border-radius:16px;box-shadow:0 0 30px rgba(0,0,0,.8),inset 0 0 50px rgba(0,0,0,.9);overflow:hidden;
+  aspect-ratio:4/3;max-width:800px}
+.game-viewport-container::before{content:" ";display:block;position:absolute;top:0;left:0;bottom:0;right:0;
+  background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.22) 50%),
+    linear-gradient(90deg,rgba(255,0,0,.05),rgba(0,255,0,.02),rgba(0,0,255,.05));
+  z-index:10;background-size:100% 4px,6px 100%;pointer-events:none}
+canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.terminal-log{width:100%;max-width:800px;background-color:#07080c;border:2px solid var(--panel-border);
+  border-radius:8px;padding:10px 15px;height:90px;overflow-y:auto;font-family:monospace;font-size:13px;
+  color:#a0aec0;display:flex;flex-direction:column;gap:4px;box-shadow:inset 0 0 10px rgba(0,0,0,.8)}
+.log-entry{line-height:1.4;display:flex;gap:8px}
+.log-time{color:var(--accent-blue);flex-shrink:0}
+.log-text{word-break:break-word}
+.log-health-tip{color:var(--accent-green)}
+.log-danger{color:var(--accent-red)}
+.log-cheat{color:var(--accent-purple);font-weight:bold}
+.log-credit{color:var(--accent-gold);font-weight:bold}
+.log-system{color:#e2e8f0}
+.action-bar{width:100%;max-width:800px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.btn{font-family:var(--font-arcade);font-size:11px;color:#fff;background-color:var(--panel-bg);
+  border:2px solid var(--panel-border);padding:12px 20px;border-radius:8px;cursor:pointer;transition:all .15s;
+  display:flex;align-items:center;gap:8px;text-shadow:0 1px 2px rgba(0,0,0,.8);box-shadow:0 4px 0 var(--panel-border)}
+.btn:hover{border-color:var(--accent-blue);color:var(--accent-blue);transform:translateY(-2px);
+  box-shadow:0 6px 0 var(--panel-border),0 0 10px rgba(0,240,255,.2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--panel-border)}
+.btn-primary{background-color:#124036;border-color:var(--accent-green);color:#fff;box-shadow:0 4px 0 #0d2c25}
+.btn-primary:hover{border-color:#fff;color:#fff;background-color:#1b5b4d;box-shadow:0 6px 0 #0d2c25,0 0 15px rgba(57,255,20,.4)}
+.btn-primary:active{box-shadow:0 2px 0 #0d2c25}
+.btn-danger{background-color:#4c1125;border-color:var(--accent-red);box-shadow:0 4px 0 #320b18}
+.btn-danger:hover{background-color:#6a1834;color:#fff;border-color:#fff;box-shadow:0 6px 0 #320b18,0 0 15px rgba(255,51,102,.4)}
+.overlay-screen{position:absolute;top:0;left:0;right:0;bottom:0;background-color:rgba(11,12,18,.94);z-index:100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;overflow-y:auto}
+.menu-title{font-family:var(--font-arcade);font-size:22px;color:#fff;margin-bottom:5px;
+  text-shadow:0 0 10px var(--accent-blue),0 0 25px var(--accent-green);letter-spacing:2px;
+  animation:bounce-title 1.5s infinite alternate ease-in-out}
+@keyframes bounce-title{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.menu-subtitle{font-size:15px;color:var(--text-dim);margin-bottom:20px;letter-spacing:2px;text-transform:uppercase}
+.menu-card{background-color:rgba(255,255,255,.03);border:2px solid var(--panel-border);border-radius:12px;
+  padding:18px;max-width:560px;margin-bottom:20px;text-align:left;box-shadow:inset 0 0 15px rgba(0,0,0,.5)}
+.menu-card h3{font-family:var(--font-arcade);font-size:11px;color:var(--accent-orange);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px}
+.menu-card p{font-size:14px;color:var(--text-color);line-height:1.5;margin-bottom:8px}
+.menu-card p:last-child{margin-bottom:0}
+.card-highlight{color:var(--accent-blue);font-weight:bold}
+.screen-credits{margin-top:15px;border-top:1px dashed var(--panel-border);padding-top:15px;
+  display:flex;flex-direction:column;gap:8px}
+.dev-badge{display:inline-flex;align-items:center;gap:10px;background-color:rgba(57,255,20,.08);
+  border:1px solid var(--accent-green);padding:8px 15px;border-radius:20px;align-self:center}
+.dev-badge-dot{width:8px;height:8px;background-color:var(--accent-green);border-radius:50%;
+  box-shadow:0 0 8px var(--accent-green);animation:flash-dot 1s infinite alternate}
+@keyframes flash-dot{from{opacity:.3}to{opacity:1}}
+/* login form */
+.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;text-align:left}
+.form-field label{font-family:var(--font-arcade);font-size:9px;color:var(--accent-blue)}
+.form-field input{background:#0a0b12;border:2px solid var(--panel-border);border-radius:8px;padding:11px;
+  color:#fff;font-family:var(--font-main);font-size:16px;font-weight:600;outline:none;user-select:text}
+.form-field input:focus{border-color:var(--accent-green)}
+.form-msg{font-size:14px;min-height:20px;color:var(--accent-red);margin-bottom:8px}
+.avatar-picker{display:flex;gap:8px;flex-wrap:wrap}
+.avatar-opt{width:42px;height:42px;font-size:22px;display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--panel-border);border-radius:10px;cursor:pointer;background:rgba(0,0,0,.3)}
+.avatar-opt.sel{border-color:var(--accent-green);background:rgba(57,255,20,.1)}
+.tab-row{display:flex;gap:10px;margin-bottom:16px}
+.bottom-card{grid-column:span 3;background-color:var(--panel-bg);border:2px solid var(--panel-border);
+  border-radius:12px;padding:15px 25px;display:flex;align-items:center;justify-content:space-between;gap:30px;
+  box-shadow:0 5px 20px rgba(0,0,0,.4)}
+.nutrition-ticker-title{font-family:var(--font-arcade);font-size:11px;color:var(--accent-orange);display:flex;
+  align-items:center;gap:8px;white-space:nowrap;background-color:rgba(255,153,0,.08);padding:8px 12px;
+  border-radius:6px;border:1px solid rgba(255,153,0,.2)}
+.nutrition-ticker-text{font-size:15px;color:var(--text-color);line-height:1.4;flex-grow:1;font-style:italic}
+.sound-controls{display:flex;align-items:center;gap:10px}
+.mobile-warning{display:none;background-color:var(--accent-orange);color:#000;padding:8px;text-align:center;
+  font-size:13px;font-weight:bold;font-family:var(--font-arcade)}
+@media(max-width:1100px){main{grid-template-columns:1fr}.sidebar{max-height:none}
+  .bottom-card{grid-column:span 1;flex-direction:column;align-items:flex-start;gap:10px}}
+@media(max-width:600px){header{flex-direction:column;gap:15px;text-align:center}
+  .header-credits{text-align:center}.mobile-warning{display:block}}
+</style>
+</head>
+<body>
+<div class="mobile-warning">KEYBOARD &amp; MOUSE RECOMMENDED FOR RETRO ARENA BATTLE</div>
+
+<header>
+  <div class="logo-container">
+    <div class="logo-icon"></div>
+    <div class="title-area">
+      <h1>NUTRITION MONTH: ARENA DEFENSE</h1>
+      <p>Protect the Organic Core • 2026 Dietary Crusade</p>
+    </div>
+  </div>
+
+  <div class="account-chip" id="account-chip">
+    <div class="avatar" id="hdr-avatar">👤</div>
+    <div class="acct-meta">
+      <div class="acct-name" id="hdr-name">GUEST</div>
+      <div class="acct-sub" id="hdr-sub">Not signed in</div>
+    </div>
+    <div class="acct-credits" id="hdr-credits">★ 0 CR</div>
+    <button class="btn" id="btn-account" style="padding:9px 12px;font-size:9px;box-shadow:none">👤 ACCOUNT</button>
+  </div>
+
+  <div class="header-credits">
+    <div class="dev-label">Lead Web Developer</div>
+    <div class="dev-name">Jae Ian Java</div>
+  </div>
+</header>
+
+<main>
+  <!-- LEFT -->
+  <div class="sidebar">
+    <div>
+      <h2 class="panel-title">🛡️ Crusade Objectives</h2>
+      <ul class="objective-list" id="objective-list"></ul>
+      <div class="credit-summary">
+        <span class="label">OBJECTIVE CREDITS EARNED</span>
+        <span class="value" id="run-credits">0 CR</span>
+      </div>
+      <div class="credit-summary" style="background:rgba(0,240,255,.06);border-color:rgba(0,240,255,.25)">
+        <span class="label" style="color:var(--accent-blue)">LIFETIME CREDIT BANK</span>
+        <span class="value" id="bank-credits">0 CR</span>
+      </div>
+    </div>
+
+    <div class="cheat-panel">
+      <div class="cheat-title">
+        <span>👾 JAE'S DEV CHEAT PORTAL</span>
+        <span class="cheat-status" id="cheat-count">0 ON</span>
+      </div>
+      <div class="cheat-warning">⚠️ Cheats flag the run. Flagged runs earn 0 credits and are excluded from the Top Players board.</div>
+      <div class="cheat-grid" id="cheat-toggles"></div>
+      <div class="cheat-grid" id="cheat-actions"></div>
+      <input class="code-input" id="cheat-code" placeholder="TYPE CHEAT CODE + ENTER" autocomplete="off">
+    </div>
+
+    <div>
+      <h2 class="panel-title">🎮 Controls</h2>
+      <div class="controls-card">
+        <div class="control-row"><span>Move</span><span class="control-key">WASD</span></div>
+        <div class="control-row"><span>Aim / Fire</span><span class="control-key">MOUSE</span></div>
+        <div class="control-row"><span>Dash</span><span class="control-key">SPACE</span></div>
+        <div class="control-row"><span>Swap weapon</span><span class="control-key">Q / 1-4</span></div>
+        <div class="control-row"><span>Interact</span><span class="control-key">E</span></div>
+        <div class="control-row"><span>Pause</span><span class="control-key">ESC</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER -->
+  <div class="center-column">
+    <div class="game-viewport-container" id="game-container">
+      <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+      <!-- Account screen -->
+      <div class="overlay-screen" id="accountScreen">
+        <h2 class="menu-title" style="font-size:18px">PLAYER ACCOUNT</h2>
+        <p class="menu-subtitle">Sign in to bank credits &amp; rank up</p>
+        <div class="menu-card" style="width:100%;max-width:430px">
+          <div class="tab-row">
+            <button class="btn btn-primary" id="tab-login" style="flex:1;justify-content:center;font-size:9px">LOG IN</button>
+            <button class="btn" id="tab-register" style="flex:1;justify-content:center;font-size:9px">REGISTER</button>
+          </div>
+          <div class="form-field"><label>PLAYER NAME</label><input id="in-user" maxlength="14" placeholder="e.g. NutriKnight"></div>
+          <div class="form-field"><label>PASSCODE (4+ CHARS)</label><input id="in-pass" type="password" maxlength="24" placeholder="••••"></div>
+          <div class="form-field" id="avatar-field" style="display:none">
+            <label>PICK AVATAR</label>
+            <div class="avatar-picker" id="avatar-picker"></div>
+          </div>
+          <div class="form-msg" id="form-msg"></div>
+          <button class="btn btn-primary" id="btn-submit-account" style="width:100%;justify-content:center">➡️ ENTER</button>
+          <button class="btn" id="btn-guest" style="width:100%;justify-content:center;margin-top:10px;font-size:9px">🎭 PLAY AS GUEST (no saving)</button>
+        </div>
+      </div>
+
+      <!-- Start screen -->
+      <div class="overlay-screen" id="startScreen" style="display:none">
+        <h2 class="menu-title">NUTRITION MONTH ARENA</h2>
+        <p class="menu-subtitle">Jae Ian Java's Soul Core Defense</p>
+        <div class="menu-card">
+          <h3>⚡ ARENA DEFENSE PROTOCOL:</h3>
+          <p>Welcome to <b>July Nutrition Month 2026</b>! The processed food forces are laying siege to the <b>Cellular Arena</b>.</p>
+          <p>Defend the <span class="card-highlight" style="color:var(--accent-green)">Vibrant Organic Core</span> at the center of the map. Sugar, sodium and saturated fat are charging to poison it!</p>
+          <p style="color:var(--accent-gold);font-weight:bold">★ Complete objectives to earn Credits, banked to your account and ranked on the Top Players board.</p>
+        </div>
+        <div class="dev-badge"><div class="dev-badge-dot"></div>
+          <span style="font-family:var(--font-arcade);font-size:10px;color:#fff">WEB DEVELOPER: JAE IAN JAVA</span></div>
+        <button class="btn btn-primary" id="btn-start-game" style="margin-top:20px;padding:15px 35px;font-size:13px">⚔️ ENTER BATTLE ARENA</button>
+        <button class="btn" id="btn-switch-account" style="margin-top:10px;font-size:9px">🔁 SWITCH PLAYER</button>
+      </div>
+
+      <!-- Pause -->
+      <div class="overlay-screen" id="pauseScreen" style="display:none">
+        <h2 class="menu-title" style="animation:none;font-size:20px">BATTLE INTERRUPTED</h2>
+        <p class="menu-subtitle">Cellular Analysis Mode</p>
+        <div class="menu-card" style="width:100%;max-width:520px">
+          <h3>🔬 NUTRITION MEMORANDUM:</h3>
+          <p id="pause-fact"></p>
+        </div>
+        <div style="display:flex;gap:15px">
+          <button class="btn btn-primary" id="btn-resume">▶️ RESUME</button>
+          <button class="btn" id="btn-restart">🔄 RESTART</button>
+        </div>
+        <div class="screen-credits"><span style="font-size:13px;color:var(--text-dim)">Dungeon Engine designed &amp; programmed by Jae Ian Java</span></div>
+      </div>
+
+      <!-- Victory -->
+      <div class="overlay-screen" id="victoryScreen" style="display:none;background-color:rgba(9,28,20,.96)">
+        <h2 class="menu-title" style="color:var(--accent-green);font-size:20px">🏆 ARENA SAFEGUARDED!</h2>
+        <p class="menu-subtitle" style="color:#fff">NUTRITIONAL CORE DEFENDED</p>
+        <div class="menu-card" style="background-color:rgba(0,0,0,.5);width:100%;max-width:520px">
+          <h3 style="color:var(--accent-green)">📊 DEFENSE RESULTS:</h3>
+          <p>👤 Player: <span class="card-highlight" id="vic-player">Guest</span></p>
+          <p>🏅 Final Score: <span class="card-highlight" id="vic-score">0</span></p>
+          <p>🔋 Retained Core Integrity: <span class="card-highlight" id="vic-core-integrity" style="color:var(--accent-green)">100%</span></p>
+          <p>🥗 Total Purged Toxins: <span class="card-highlight" id="vic-enemies">0 units</span></p>
+          <p>★ Objective Credits Earned: <span class="card-highlight" id="vic-credits" style="color:var(--accent-gold)">0 CR</span></p>
+        </div>
+        <button class="btn btn-primary" id="btn-victory-restart">🔄 INITIATE DEFENSE AGAIN</button>
+      </div>
+
+      <!-- Game over -->
+      <div class="overlay-screen" id="gameOverScreen" style="display:none;background-color:rgba(28,9,15,.96)">
+        <h2 class="menu-title" style="color:var(--accent-red);font-size:20px">💀 DEFENSE OVERLOADED</h2>
+        <p class="menu-subtitle" id="gameOverSubtitle">Core Toxicity Saturated</p>
+        <div class="menu-card" style="background-color:rgba(0,0,0,.5);width:100%;max-width:520px">
+          <h3 style="color:var(--accent-red)">💡 BIOCHEMICAL BIOPSY:</h3>
+          <p id="autopsy-text"></p>
+          <p style="margin-top:10px;font-size:13px;color:var(--text-dim)" id="gov-stats"></p>
+        </div>
+        <button class="btn btn-danger" id="btn-gameover-restart">⚔️ RESPAWN AT ARENA</button>
+      </div>
+    </div>
+
+    <div class="terminal-log" id="log-container">
+      <div class="log-entry"><span class="log-time">[00:00:00]</span>
+        <span class="log-text log-system">Nutri-Arena OS Online. Lead Web Developer: Jae Ian Java. Secure the center!</span></div>
+    </div>
+
+    <div class="action-bar">
+      <div class="sound-controls">
+        <button class="btn" id="btn-mute">🔊 MUTE SOUND</button>
+        <button class="btn" id="btn-pause-menu" style="padding:12px 15px">⏸️ PAUSE</button>
+      </div>
+      <div class="controls-card" style="flex-grow:1;text-align:center;font-size:11px;font-family:var(--font-arcade);color:var(--accent-orange);padding:8px">
+        🎯 DEFEND CORE (GREEN CIRCLE IN CENTER)
+      </div>
+      <button class="btn btn-danger" id="btn-quick-reset" style="padding:12px 15px">🔄 RESET</button>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="sidebar">
+    <div>
+      <h2 class="panel-title">🏆 Top Players</h2>
+      <div class="lb-table" id="leaderboard"></div>
+      <button class="btn" id="btn-clear-lb" style="margin-top:12px;width:100%;justify-content:center;font-size:8px">🧹 CLEAR LOCAL BOARD</button>
+    </div>
+
+    <div>
+      <h2 class="panel-title">📈 My Career Stats</h2>
+      <div class="controls-card" id="career-stats"></div>
+    </div>
+
+    <div>
+      <h2 class="panel-title">🍏 Healthy Weapon Codex</h2>
+      <div class="codex-grid">
+        <div class="codex-item" data-tip="Apples contain soluble fiber pectin, which binds fatty acids in the gut, lowering LDL cholesterol. Splitting projectiles hit multiple enemies!">
+          <div class="codex-icon" style="color:#ff4a4a">🍎</div>
+          <div class="codex-info"><div class="codex-name"><span>Apple Blaster</span><span class="codex-stat-tag tag-heal">Splitting</span></div>
+          <div class="codex-desc">Fires high speed apple wedges. High accuracy.</div></div>
+        </div>
+        <div class="codex-item" data-tip="Carrots are packed with Beta-Carotene, converted into Vitamin A — critical for retinal photoreceptor health. Pierces shields!">
+          <div class="codex-icon" style="color:#ff9d24">🥕</div>
+          <div class="codex-info"><div class="codex-name"><span>Carrot Piercer</span><span class="codex-stat-tag tag-pierce">Piercing</span></div>
+          <div class="codex-desc">High velocity carrots that pierce multiple enemies.</div></div>
+        </div>
+        <div class="codex-item" data-tip="Broccoli contains isothiocyanates, sulfur compounds that trigger liver cell detoxification. Explodes in a green cloud of wellness!">
+          <div class="codex-icon" style="color:#4aff4a">🥦</div>
+          <div class="codex-info"><div class="codex-name"><span>Broccoli Mortar</span><span class="codex-stat-tag tag-aoe">Heavy AoE</span></div>
+          <div class="codex-desc">Launches broccoli bombs. Huge splash damage.</div></div>
+        </div>
+        <div class="codex-item" data-tip="Bananas are rich in Potassium, an intracellular mineral regulating neural synapses and cardiac contractions. Swings and returns!">
+          <div class="codex-icon" style="color:#ffff4a">🍌</div>
+          <div class="codex-info"><div class="codex-name"><span>Banana Boomerang</span><span class="codex-stat-tag tag-boom">Returns</span></div>
+          <div class="codex-desc">Banana arcs that slice forward, then return.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="panel-title">🍔 Processed Enemy Codex</h2>
+      <div class="codex-grid">
+        <div class="codex-item" data-tip="Refined sucrose triggers sharp insulin spikes, leading to rapid fat accumulation. High sugar, zero fiber.">
+          <div class="codex-icon" style="color:#ff72c2;background:rgba(255,114,194,.1)">🍩</div>
+          <div class="codex-info"><div class="codex-name">Donut Raider</div><div class="codex-desc">Flings sugary glaze pellets. Moves erratically.</div></div>
+        </div>
+        <div class="codex-item" data-tip="Fructose syrup hampers leptin signaling (the satiety hormone), inducing chronic overeating and metabolic fatigue.">
+          <div class="codex-icon" style="color:#61d7ff;background:rgba(97,215,255,.1)">🥤</div>
+          <div class="codex-info"><div class="codex-name">Soda Slime</div><div class="codex-desc">Slows you with high-fructose syrup jets.</div></div>
+        </div>
+        <div class="codex-item" data-tip="Deep-fried in oxidised hydrogenated oils. Extremely high sodium — restricts arterial elasticity and raises blood pressure.">
+          <div class="codex-icon" style="color:#ffdd53;background:rgba(255,221,83,.1)">🍟</div>
+          <div class="codex-info"><div class="codex-name">Fries Bomber</div><div class="codex-desc">Lobs high-sodium salt bombs that burn ground.</div></div>
+        </div>
+        <div class="codex-item" data-tip="Heavy saturated lipids and sodium increase LDL plaque inside coronary walls, causing vascular blockage risks.">
+          <div class="codex-icon" style="color:#c98a58;background:rgba(201,138,88,.1)">🍔</div>
+          <div class="codex-info"><div class="codex-name">Burger Bruiser</div><div class="codex-desc">Charges head-on with saturated-fat force.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-card">
+    <div class="nutrition-ticker-title"><span>🍎 NUTRITION MONTH DATABASE</span></div>
+    <div class="nutrition-ticker-text" id="live-ticker-text">
+      "Welcome to Philippines July Nutrition Month! Keep the Organic Core at 100% Cellular Integrity to guarantee metabolic success."
+    </div>
+    <div style="font-size:13px;color:var(--text-dim);text-align:right;font-family:var(--font-arcade);min-width:220px">
+      DEVELOPER: JAE IAN JAVA
+    </div>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   1. AUDIO
+   ============================================================ */
+class SoundManager{
+  constructor(){this.ctx=null;this.masterVolume=null;this.muted=false;this.musicInterval=null;this.step=0;this.isPlayingMusic=false;}
+  init(){ if(this.ctx) return;
+    try{ const AC=window.AudioContext||window.webkitAudioContext; this.ctx=new AC();
+      this.masterVolume=this.ctx.createGain(); this.masterVolume.gain.setValueAtTime(.15,this.ctx.currentTime);
+      this.masterVolume.connect(this.ctx.destination);
+    }catch(e){console.error("Web Audio unsupported",e);} }
+  setMute(m){ this.muted=m; if(this.masterVolume&&this.ctx) this.masterVolume.gain.setValueAtTime(m?0:.15,this.ctx.currentTime); }
+  playShoot(type){ if(!this.ctx||this.muted) return; this.ctx.resume();
+    const now=this.ctx.currentTime, osc=this.ctx.createOscillator(), gain=this.ctx.createGain();
+    osc.connect(gain); gain.connect(this.masterVolume);
+    const P={apple:['triangle',450,150,.3,.12],carrot:['sine',650,350,.2,.08],broccoli:['sawtooth',200,60,.4,.25],banana:['triangle',320,480,.25,.16]};
+    const p=P[type]||P.apple; osc.type=p[0];
+    osc.frequency.setValueAtTime(p[1],now); osc.frequency.exponentialRampToValueAtTime(Math.max(20,p[2]),now+p[4]);
+    gain.gain.setValueAtTime(p[3],now); gain.gain.linearRampToValueAtTime(.01,now+p[4]);
+    osc.start(now); osc.stop(now+p[4]); }
+  playExplosion(){ if(!this.ctx||this.muted) return; const now=this.ctx.currentTime;
+    const size=this.ctx.sampleRate*.25, buf=this.ctx.createBuffer(1,size,this.ctx.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<size;i++) d[i]=Math.random()*2-1;
+    const noise=this.ctx.createBufferSource(); noise.buffer=buf;
+    const f=this.ctx.createBiquadFilter(); f.type='lowpass';
+    f.frequency.setValueAtTime(700,now); f.frequency.exponentialRampToValueAtTime(40,now+.25);
+    const g=this.ctx.createGain(); g.gain.setValueAtTime(.6,now); g.gain.exponentialRampToValueAtTime(.01,now+.25);
+    noise.connect(f); f.connect(g); g.connect(this.masterVolume); noise.start(now); noise.stop(now+.25); }
+  blip(type,freqs,dur,vol){ if(!this.ctx||this.muted) return; const now=this.ctx.currentTime;
+    const osc=this.ctx.createOscillator(), g=this.ctx.createGain(); osc.connect(g); g.connect(this.masterVolume);
+    osc.type=type; freqs.forEach((f,i)=>osc.frequency.setValueAtTime(f,now+i*(dur/freqs.length)));
+    g.gain.setValueAtTime(vol,now); g.gain.linearRampToValueAtTime(.01,now+dur); osc.start(now); osc.stop(now+dur); }
+  playHit(){ this.blip('sawtooth',[140,90],.08,.25); }
+  playDash(){ this.blip('triangle',[180,600,1100],.12,.25); }
+  playHeal(){ this.blip('sine',[261.6,329.6,392,523.3],.3,.3); }
+  playChestOpen(){ this.blip('triangle',[330,440,554,659],.35,.3); }
+  playCredit(){ this.blip('square',[523,659,784,1046],.35,.18); }
+  startMusic(){ if(this.isPlayingMusic||!this.ctx) return; this.isPlayingMusic=true; this.step=0;
+    const bass=[36.7,36.7,43.7,43.7,49,49,55,55];
+    const lead=[146.8,0,146.8,174.6,196,0,196,220,261.6,220,196,174.6,146.8,174.6,196,0];
+    this.musicInterval=setInterval(()=>{ if(this.muted||!this.ctx) return; const now=this.ctx.currentTime;
+      const bf=bass[Math.floor(this.step/2)%bass.length];
+      const bO=this.ctx.createOscillator(), bG=this.ctx.createGain(); bO.type='triangle';
+      bO.frequency.setValueAtTime(bf,now); bG.gain.setValueAtTime(.08,now); bG.gain.exponentialRampToValueAtTime(.01,now+.18);
+      bO.connect(bG); bG.connect(this.masterVolume); bO.start(now); bO.stop(now+.18);
+      const lf=lead[this.step%lead.length];
+      if(lf>0&&this.step%2===0){ const lO=this.ctx.createOscillator(), lG=this.ctx.createGain(); lO.type='sine';
+        lO.frequency.setValueAtTime(lf*2,now); lG.gain.setValueAtTime(.06,now); lG.gain.exponentialRampToValueAtTime(.01,now+.3);
+        lO.connect(lG); lG.connect(this.masterVolume); lO.start(now); lO.stop(now+.3); }
+      if(this.step%4===0){ const k=this.ctx.createOscillator(), kg=this.ctx.createGain();
+        k.frequency.setValueAtTime(80,now); k.frequency.exponentialRampToValueAtTime(20,now+.08);
+        kg.gain.setValueAtTime(.12,now); kg.gain.exponentialRampToValueAtTime(.01,now+.08);
+        k.connect(kg); kg.connect(this.masterVolume); k.start(now); k.stop(now+.08); }
+      this.step++; },220); }
+  stopMusic(){ if(this.musicInterval) clearInterval(this.musicInterval); this.musicInterval=null; this.isPlayingMusic=false; }
+}
+const audio=new SoundManager();
+
+/* ============================================================
+   2. ACCOUNT SYSTEM (localStorage)
+   ============================================================ */
+const DB_KEY='nutriArena_accounts_v1';
+const SESSION_KEY='nutriArena_session_v1';
+const AVATARS=['🥑','🥦','🍎','🥕','🍌','🍇','🥝','🍅','🌽','🍊'];
+
+function hashPass(s){ let h=5381; for(let i=0;i<s.length;i++){ h=((h<<5)+h)+s.charCodeAt(i); h|=0; } return 'h'+(h>>>0).toString(36); }
+function loadDB(){ try{ return JSON.parse(localStorage.getItem(DB_KEY))||{}; }catch(e){ return {}; } }
+function saveDB(db){ try{ localStorage.setItem(DB_KEY,JSON.stringify(db)); }catch(e){} }
+function blankProfile(name,avatar,pass){
+  return { name, avatar, pass:hashPass(pass), created:Date.now(),
+    credits:0, bestScore:0, bestCredits:0, totalScore:0, runs:0, wins:0,
+    enemiesPurged:0, vitamins:0, bestCoreIntegrity:0, cheatRuns:0,
+    objectivesDone:{}, lastPlayed:Date.now() };
+}
+let currentUser=null;      // profile object or null (guest)
+let isGuest=true;
+
+function persistUser(){ if(!currentUser) return; const db=loadDB(); currentUser.lastPlayed=Date.now(); db[currentUser.name.toLowerCase()]=currentUser; saveDB(db);
+  try{ localStorage.setItem(SESSION_KEY,currentUser.name.toLowerCase()); }catch(e){} }
+function tryAutoLogin(){ try{ const k=localStorage.getItem(SESSION_KEY); if(!k) return false; const db=loadDB();
+  if(db[k]){ currentUser=db[k]; isGuest=false; return true; } }catch(e){} return false; }
+function logout(){ currentUser=null; isGuest=true; try{ localStorage.removeItem(SESSION_KEY); }catch(e){} refreshAccountUI(); }
+
+function refreshAccountUI(){
+  const n=document.getElementById('hdr-name'), s=document.getElementById('hdr-sub'),
+        a=document.getElementById('hdr-avatar'), c=document.getElementById('hdr-credits');
+  if(currentUser){
+    n.innerText=currentUser.name.toUpperCase(); a.innerText=currentUser.avatar;
+    s.innerText='Best '+currentUser.bestScore+' pts • '+currentUser.runs+' runs • '+currentUser.wins+' wins';
+    c.innerText='★ '+currentUser.credits+' CR';
+  }else{
+    n.innerText='GUEST'; a.innerText='👤'; s.innerText='Not signed in — progress not saved'; c.innerText='★ 0 CR';
+  }
+  document.getElementById('bank-credits').innerText=(currentUser?currentUser.credits:0)+' CR';
+  renderLeaderboard(); renderCareer();
+}
+
+function renderLeaderboard(){
+  const db=loadDB();
+  const rows=Object.values(db).filter(p=>p.bestScore>0)
+    .sort((x,y)=> y.bestScore-x.bestScore || y.credits-x.credits).slice(0,10);
+  const el=document.getElementById('leaderboard');
+  if(!rows.length){ el.innerHTML='<div class="lb-empty">No ranked runs yet. Finish a clean (cheat-free) run to claim the #1 spot!</div>'; return; }
+  const medals=['🥇','🥈','🥉'];
+  el.innerHTML=rows.map((p,i)=>{
+    const me=currentUser&&currentUser.name.toLowerCase()===p.name.toLowerCase();
+    return '<div class="lb-row'+(me?' me':'')+'">'+
+      '<div class="lb-rank">'+(medals[i]||('#'+(i+1)))+'</div>'+
+      '<div><div class="lb-name">'+p.avatar+' '+escapeHtml(p.name)+(me?' (you)':'')+'</div>'+
+      '<div class="lb-sub">★ '+p.credits+' CR • '+p.wins+' wins • '+p.enemiesPurged+' purged</div></div>'+
+      '<div class="lb-score">'+p.bestScore+'</div></div>';
+  }).join('');
+}
+function renderCareer(){
+  const el=document.getElementById('career-stats');
+  if(!currentUser){ el.innerHTML='<div class="lb-empty">Sign in to track career stats, credits and rankings.</div>'; return; }
+  const p=currentUser, avg=p.runs?Math.round(p.totalScore/p.runs):0;
+  const rows=[['Best Score',p.bestScore],['Average Score',avg],['Runs Played',p.runs],['Victories',p.wins],
+    ['Credits Banked','★ '+p.credits],['Best Objective Haul',p.bestCredits+' CR'],
+    ['Enemies Purged',p.enemiesPurged],['Vitamins Harvested',p.vitamins+' mg'],
+    ['Best Core Integrity',p.bestCoreIntegrity+'%'],['Flagged (cheat) Runs',p.cheatRuns]];
+  el.innerHTML=rows.map(r=>'<div class="control-row"><span>'+r[0]+'</span><span class="control-key">'+r[1]+'</span></div>').join('');
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ---- account screen wiring ---- */
+let accountMode='login', pickedAvatar=AVATARS[0];
+(function buildAvatarPicker(){
+  const w=document.getElementById('avatar-picker');
+  w.innerHTML=AVATARS.map((a,i)=>'<div class="avatar-opt'+(i===0?' sel':'')+'" data-a="'+a+'">'+a+'</div>').join('');
+  w.querySelectorAll('.avatar-opt').forEach(o=>o.addEventListener('click',()=>{
+    w.querySelectorAll('.avatar-opt').forEach(x=>x.classList.remove('sel'));
+    o.classList.add('sel'); pickedAvatar=o.dataset.a; }));
+})();
+function setAccountMode(m){ accountMode=m;
+  document.getElementById('tab-login').className='btn'+(m==='login'?' btn-primary':'');
+  document.getElementById('tab-register').className='btn'+(m==='register'?' btn-primary':'');
+  document.getElementById('avatar-field').style.display=(m==='register')?'flex':'none';
+  document.getElementById('form-msg').innerText='';
+}
+document.getElementById('tab-login').onclick=()=>setAccountMode('login');
+document.getElementById('tab-register').onclick=()=>setAccountMode('register');
+setAccountMode('login');
+
+document.getElementById('btn-submit-account').onclick=()=>{
+  const name=document.getElementById('in-user').value.trim();
+  const pass=document.getElementById('in-pass').value;
+  const msg=document.getElementById('form-msg');
+  if(name.length<3) return msg.innerText='Player name needs at least 3 characters.';
+  if(pass.length<4) return msg.innerText='Passcode needs at least 4 characters.';
+  const db=loadDB(), key=name.toLowerCase();
+  if(accountMode==='register'){
+    if(db[key]) return msg.innerText='That player name is already taken.';
+    currentUser=blankProfile(name,pickedAvatar,pass); isGuest=false; persistUser();
+    addLog('👤 Account created for '+name+'. Objective credits will now be banked!','credit');
+  }else{
+    if(!db[key]) return msg.innerText='No such player. Register first.';
+    if(db[key].pass!==hashPass(pass)) return msg.innerText='Wrong passcode.';
+    currentUser=db[key]; isGuest=false; persistUser();
+    addLog('👤 Welcome back, '+currentUser.name+'! Banked credits: ★'+currentUser.credits,'credit');
+  }
+  audio.init(); audio.playCredit();
+  msg.innerText=''; document.getElementById('in-pass').value='';
+  refreshAccountUI(); showScreen('startScreen');
+};
+document.getElementById('btn-guest').onclick=()=>{ logout(); addLog('🎭 Guest mode — scores and credits will not be saved.','system'); showScreen('startScreen'); };
+document.getElementById('btn-account').onclick=()=>{ isPaused=isPlaying?true:isPaused; showScreen('accountScreen'); };
+document.getElementById('btn-switch-account').onclick=()=>{ logout(); showScreen('accountScreen'); };
+document.getElementById('btn-clear-lb').onclick=()=>{ if(confirm('Delete ALL local accounts and the Top Players board?')){ saveDB({}); logout(); addLog('🧹 Local leaderboard wiped.','danger'); } };
+
+function showScreen(id){
+  ['accountScreen','startScreen','pauseScreen','victoryScreen','gameOverScreen'].forEach(s=>{
+    document.getElementById(s).style.display=(s===id)?'flex':'none'; });
+}
+function hideAllScreens(){ showScreen(''); }
+
+/* ============================================================
+   3. OBJECTIVES + CREDITS
+   ============================================================ */
+const OBJECTIVES=[
+  {id:'shield',   title:'Core Shielding Action',   desc:'Survive Floor 1 without letting the Core break.', credits:40},
+  {id:'weapons',  title:'Secure Nutrient Weapons', desc:'Collect at least 3 nutrient weapons from chests.', credits:35},
+  {id:'integrity',title:'High Cellular Integrity', desc:'Enter Floor 3 with more than 70% Core Integrity.', credits:60},
+  {id:'boss',     title:'Defeat Lipid Overlord',   desc:'Nuke the Ultra Grease Emperor in the Boss Arena.', credits:120},
+  {id:'purge',    title:'Toxin Purge Quota',       desc:'Purge 40 processed food invaders in one run.', credits:50},
+  {id:'vitamins', title:'Vitamin Harvester',       desc:'Harvest 200 mg of vitamins in one run.', credits:45},
+  {id:'flawless', title:'Flawless Metabolism',     desc:'Win the run with 100% Core Integrity intact.', credits:150},
+  {id:'untouched',title:'Untouched Knight',        desc:'Clear Floor 1 without losing a single HP.', credits:70}
+];
+let runObjectives={};      // id -> true
+let runCredits=0;
+
+function buildObjectiveUI(){
+  document.getElementById('objective-list').innerHTML=OBJECTIVES.map(o=>
+    '<li class="objective-item" id="obj-'+o.id+'"><div class="objective-title"><span>'+o.title+
+    '</span><span class="obj-reward">★ '+o.credits+' CR</span></div>'+
+    '<div class="objective-desc">'+o.desc+'</div></li>').join('');
+}
+function completeObjective(id){
+  if(runObjectives[id]) return;
+  const o=OBJECTIVES.find(x=>x.id===id); if(!o) return;
+  runObjectives[id]=true;
+  const el=document.getElementById('obj-'+id); if(el) el.classList.add('completed');
+  const gain=cheatUsedThisRun?0:o.credits;
+  runCredits+=gain;
+  document.getElementById('run-credits').innerText=runCredits+' CR';
+  audio.playCredit();
+  triggerFloatingText('OBJECTIVE! +'+gain+' CR',player.x,player.y-45,'#ffd700',15);
+  addLog('★ OBJECTIVE COMPLETE — '+o.title+' ('+(gain?('+'+gain+' CR'):'0 CR — run flagged by cheats')+')','credit');
+  if(currentUser){ currentUser.objectivesDone[id]=true; persistUser(); }
+}
+function resetObjectiveUI(){
+  runObjectives={}; runCredits=0;
+  document.getElementById('run-credits').innerText='0 CR';
+  OBJECTIVES.forEach(o=>{ const el=document.getElementById('obj-'+o.id); if(el) el.classList.remove('completed'); });
+}
+function checkObjectives(){
+  if(player.weapons.length>=3) completeObjective('weapons');
+  if(enemiesKilledCount>=40) completeObjective('purge');
+  if(vitaminsHarvested>=200) completeObjective('vitamins');
+}
+
+/* ============================================================
+   4. GAME STATE
+   ============================================================ */
+const nutritionTips=[
+ "Apple pectin binds lipids, sweeping arterial walls and avoiding saturated fat blockages.",
+ "Beta-Carotene in carrots builds retinal rod sensors, ensuring healthy night vision.",
+ "Broccoli delivers isothiocyanates, antioxidants that trigger liver purification.",
+ "Potassium inside bananas promotes nerve cell polarization, sustaining muscular stamina.",
+ "Refined sucrose in donuts floods your cells, triggering pancreatic insulin fatigue.",
+ "Deep fried trans-fats rigidify coronary arterial pathways, elevating blood pressure.",
+ "Excess salt in fries holds water inside tissues, adding fluid weight on heart walls.",
+ "Acidic sodas leach calcium from bones to balance pH, weakening bone architecture."
+];
+const canvas=document.getElementById('gameCanvas');
+const ctx=canvas.getContext('2d');
+const logContainer=document.getElementById('log-container');
+const tickerText=document.getElementById('live-ticker-text');
+
+/* ---- CHEATS (expanded) ---- */
+const CHEATS=[
+  {id:'god',      label:'🛡️ Invincibility',    code:'IRONVEGGIE'},
+  {id:'energy',   label:'🔋 Infinite NRG',      code:'HYDRATE'},
+  {id:'speed',    label:'🏃 Super Velocity',    code:'SPRINT'},
+  {id:'kill',     label:'🔥 Godly Damage',      code:'ONEBITE'},
+  {id:'rapid',    label:'⚡ Rapid Fire',         code:'MACHINEGUN'},
+  {id:'triple',   label:'🔱 Triple Shot',       code:'TRIFORCE'},
+  {id:'aimbot',   label:'🎯 Auto-Aim Lock',     code:'EAGLEEYE'},
+  {id:'magnet',   label:'🧲 Vitamin Magnet',    code:'MAGNET'},
+  {id:'slowmo',   label:'🐢 Slow-Mo Enemies',   code:'MOLASSES'},
+  {id:'freeze',   label:'🧊 Freeze Invaders',   code:'DEEPFREEZE'},
+  {id:'shield',   label:'💠 Core Auto-Repair',  code:'REGROW'},
+  {id:'dash',     label:'💨 Infinite Dash',     code:'BLINK'},
+  {id:'bighead',  label:'🎈 Big Head Mode',     code:'BIGHEAD'},
+  {id:'rainbow',  label:'🌈 Rainbow Chaos',     code:'DISCO'}
+];
+const cheat={}; CHEATS.forEach(c=>cheat[c.id]=false);
+let cheatUsedThisRun=false;
+
+const CHEAT_ACTIONS=[
+  {id:'weapons',  label:'🔓 UNLOCK ALL WEAPONS'},
+  {id:'heal',     label:'❤️ REPAIR PLAYER & CORE'},
+  {id:'nuke',     label:'💥 PURGE WAVE (NUKE FOES)'},
+  {id:'skip',     label:'⏭️ SKIP TO NEXT FLOOR'},
+  {id:'boss',     label:'👹 SUMMON BOSS NOW'},
+  {id:'chest',    label:'🎁 DROP SUPPLY CHEST'},
+  {id:'credits',  label:'★ GRANT 100 TEST CREDITS'},
+  {id:'objectives',label:'✅ COMPLETE ALL OBJECTIVES'},
+  {id:'score',    label:'🏅 +5000 SCORE'},
+  {id:'win',      label:'🏆 INSTANT VICTORY'}
+];
+
+let isPlaying=false,isPaused=false,isGameOver=false,isVictory=false;
+let gameScore=0,vitaminsHarvested=0,enemiesKilledCount=0;
+let activeFloor=1,activeWave=1,levelIsCleared=false,portalActive=false;
+let floor1Damageless=true;
+const mapWidth=1400,mapHeight=1100;
+let cameraX=0,cameraY=0,shakeTimer=0,loopStarted=false;
+
+const core={x:mapWidth/2,y:mapHeight/2,radius:50,hp:600,maxHp:600,pulseTimer:0};
+const player={x:mapWidth/2,y:mapHeight/2+150,radius:20,speed:4,baseSpeed:4,maxHp:6,hp:6,
+  maxArmor:5,armor:5,maxEnergy:200,energy:150,dashCooldown:0,dashTimer:0,dashSpeed:10,
+  dashDirX:0,dashDirY:0,armorRegenCooldown:0,isInvulnerable:false,invulnTimer:0,
+  weapons:['apple'],activeWeaponIdx:0,angle:0};
+
+const keys={}; const mouse={x:0,y:0,worldX:0,worldY:0,click:false};
+let Projectiles=[],EnemyProjectiles=[],Enemies=[],Collectibles=[],Particles=[],
+    LootChests=[],GroundHazards=[],Pillars=[],FloatingTexts=[],Portal=null;
+
+const WEAPONS={
+ apple:{name:"Apple Blaster",emoji:"🍎",color:"#ff4a4a",energyCost:1,cooldown:12,damage:15,speed:10,spread:.1},
+ carrot:{name:"Carrot Piercer",emoji:"🥕",color:"#ff9d24",energyCost:2,cooldown:25,damage:32,speed:14,spread:.02},
+ broccoli:{name:"Broccoli Mortar",emoji:"🥦",color:"#4aff4a",energyCost:5,cooldown:45,damage:55,speed:7,spread:.05},
+ banana:{name:"Banana Boomerang",emoji:"🍌",color:"#ffff4a",energyCost:1,cooldown:18,damage:22,speed:9,spread:.08}
+};
+let lastShotTime=0;
+
+/* ============================================================
+   5. HELPERS
+   ============================================================ */
+function addLog(text,type){ type=type||'system';
+  const t=new Date().toTimeString().split(' ')[0];
+  const e=document.createElement('div'); e.className='log-entry';
+  const a=document.createElement('span'); a.className='log-time'; a.innerText='['+t+']';
+  const b=document.createElement('span'); b.className='log-text log-'+type; b.innerText=text;
+  e.appendChild(a); e.appendChild(b); logContainer.appendChild(e);
+  while(logContainer.children.length>120) logContainer.removeChild(logContainer.firstChild);
+  logContainer.scrollTop=logContainer.scrollHeight;
+  if(type==='health-tip'){ tickerText.innerText='"'+text+'"'; tickerText.style.color='var(--accent-green)'; }
+  else if(type==='danger'){ tickerText.innerText='"'+text+'"'; tickerText.style.color='var(--accent-red)'; }
+  else if(type==='cheat'){ tickerText.innerText='"[CHEAT OVERRIDE] '+text+'"'; tickerText.style.color='var(--accent-purple)'; }
+  else if(type==='credit'){ tickerText.innerText='"'+text+'"'; tickerText.style.color='var(--accent-gold)'; }
+}
+function triggerFloatingText(text,x,y,color,size){
+  FloatingTexts.push({text:text,x:x,y:y,vx:(Math.random()-.5)*2,vy:-Math.random()*2-2,
+    life:45,maxLife:45,color:color||'#fff',size:size||16}); }
+function createExplosion(x,y,color,count){ count=count||12;
+  for(let i=0;i<count;i++){ const a=Math.random()*Math.PI*2, s=Math.random()*4+2;
+    Particles.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,radius:Math.random()*5+2,
+      color:color,alpha:1,decay:Math.random()*.03+.02}); } }
+function triggerScreenShake(){ shakeTimer=12; }
+
+/* ============================================================
+   6. CHEAT UI
+   ============================================================ */
+(function buildCheatUI(){
+  document.getElementById('cheat-toggles').innerHTML=CHEATS.map(c=>
+    '<div class="cheat-toggle-row" data-cheat="'+c.id+'" title="Code: '+c.code+'">'+
+    '<span class="cheat-label">'+c.label+'</span>'+
+    '<span class="cheat-status" id="cheat-'+c.id+'-status">OFF</span></div>').join('');
+  document.getElementById('cheat-actions').innerHTML=CHEAT_ACTIONS.map(a=>
+    '<button class="cheat-btn" data-action="'+a.id+'">'+a.label+'</button>').join('');
+  document.querySelectorAll('[data-cheat]').forEach(el=>el.onclick=()=>toggleCheat(el.dataset.cheat));
+  document.querySelectorAll('[data-action]').forEach(el=>el.onclick=()=>triggerCheatAction(el.dataset.action));
+})();
+function flagCheatRun(){
+  if(cheatUsedThisRun) return;
+  cheatUsedThisRun=true;
+  addLog('⚠️ Run flagged: cheats active. This run earns 0 credits and is excluded from Top Players.','danger');
+}
+function updateCheatCount(){
+  const n=CHEATS.filter(c=>cheat[c.id]).length;
+  document.getElementById('cheat-count').innerText=n+' ON';
+  document.getElementById('cheat-count').className='cheat-status'+(n?' active':'');
+}
+function toggleCheat(id){
+  if(!CHEATS.some(c=>c.id===id)) return;
+  audio.init(); audio.playHeal();
+  cheat[id]=!cheat[id];
+  const st=document.getElementById('cheat-'+id+'-status');
+  st.innerText=cheat[id]?'ACTIVE':'OFF';
+  st.className='cheat-status'+(cheat[id]?' active':'');
+  if(id==='speed') player.speed=cheat.speed?player.baseSpeed*2.5:player.baseSpeed;
+  const label=CHEATS.find(c=>c.id===id).label;
+  addLog('[CHEAT] '+label+' toggled '+(cheat[id]?'ON':'OFF')+'!','cheat');
+  if(cheat[id]) flagCheatRun();
+  updateCheatCount();
+}
+function triggerCheatAction(action){
+  audio.init(); audio.playChestOpen(); flagCheatRun();
+  if(action==='weapons'){ player.weapons=['apple','carrot','broccoli','banana'];
+    addLog('[CHEAT] Forced unlock of the complete Organic Weapon Arsenal!','cheat');
+    triggerFloatingText('Arsenal Saturated!',player.x,player.y-30,'#00f0ff',16); checkObjectives(); }
+  else if(action==='heal'){ player.hp=player.maxHp; player.armor=player.maxArmor;
+    player.energy=player.maxEnergy; core.hp=core.maxHp;
+    addLog('[CHEAT] Knight and Cell Core restored to 100%!','cheat');
+    createExplosion(core.x,core.y,'lime',15); }
+  else if(action==='nuke'){ addLog('[CHEAT] Detonating Cellular Vitamin Bomb! Purging active wave!','cheat');
+    Enemies.forEach(e=>{ createExplosion(e.x,e.y,e.color,12); enemiesKilledCount++; gameScore+=e.scoreVal||0; });
+    Enemies=[]; createExplosion(core.x,core.y,'#bd5af2',40); checkObjectives(); checkLevelClear(); }
+  else if(action==='skip'){ if(activeFloor<3){ activeFloor++; activeWave=1; Enemies=[]; EnemyProjectiles=[];
+      GroundHazards=[]; portalActive=false; Portal=null; addLog('[CHEAT] Warped to Floor '+activeFloor+'!','cheat'); generateWave(); }
+    else addLog('[CHEAT] Already in the Boss Arena.','cheat'); }
+  else if(action==='boss'){ activeFloor=3; activeWave=1; Enemies=[]; spawnBoss();
+    addLog('[CHEAT] ULTRA GREASE EMPEROR summoned by force!','cheat'); }
+  else if(action==='chest'){ spawnLootChest(); }
+  else if(action==='credits'){ runCredits+=100; document.getElementById('run-credits').innerText=runCredits+' CR';
+    addLog('[CHEAT] +100 test credits (not banked on flagged runs).','cheat'); }
+  else if(action==='objectives'){ OBJECTIVES.forEach(o=>completeObjective(o.id));
+    addLog('[CHEAT] All objectives force-completed.','cheat'); }
+  else if(action==='score'){ gameScore+=5000; addLog('[CHEAT] +5000 score injected.','cheat'); }
+  else if(action==='win'){ if(isPlaying){ isVictory=true; completeObjective('boss'); showVictoryScreen(); } }
+}
+/* typed cheat codes */
+const codeInput=document.getElementById('cheat-code');
+codeInput.addEventListener('keydown',e=>{ e.stopPropagation();
+  if(e.key==='Enter'){
+    const v=codeInput.value.trim().toUpperCase(); codeInput.value='';
+    const c=CHEATS.find(x=>x.code===v);
+    if(c){ toggleCheat(c.id); }
+    else if(v==='JAEIANJAVA'){ CHEATS.forEach(x=>{ if(!cheat[x.id]) toggleCheat(x.id); });
+      addLog('[CHEAT] DEVELOPER MASTER CODE ACCEPTED — every cheat enabled!','cheat'); }
+    else addLog('[CHEAT] Unknown code: '+v,'danger');
+  } });
+codeInput.addEventListener('keyup',e=>e.stopPropagation());
+
+/* ============================================================
+   7. LEVEL GENERATION
+   ============================================================ */
+function generatePillars(){
+  Pillars=[];
+  [[mapWidth/2-180,mapHeight/2-180,35],[mapWidth/2+180,mapHeight/2-180,35],
+   [mapWidth/2-180,mapHeight/2+180,35],[mapWidth/2+180,mapHeight/2+180,35],
+   [250,250,45],[mapWidth-250,250,45],[250,mapHeight-250,45],[mapWidth-250,mapHeight-250,45]]
+  .forEach(p=>Pillars.push({x:p[0],y:p[1],radius:p[2]}));
+}
+function generateWave(){
+  Enemies=[]; GroundHazards=[]; levelIsCleared=false; portalActive=false; Portal=null;
+  addLog('⚡ Starting Floor '+activeFloor+' - Wave '+activeWave+'! Protect the Organic Cell Core!','system');
+  if(activeFloor===3){
+    if(core.hp/core.maxHp>0.7) completeObjective('integrity');
+    addLog('⚠️ CRITICAL WARNING: Giant lipid entity spawned — "ULTRA GREASE EMPEROR"!','danger');
+    spawnBoss(); return;
+  }
+  let d=0,s=0,f=0,b=0;
+  if(activeFloor===1){ if(activeWave===1){ d=5;s=3; } else { d=7;s=5;f=2; } }
+  else { if(activeWave===1){ s=6;f=4;b=3; } else { d=6;f=6;b=5; } }
+  spawnBorderFoes('donut',d); spawnBorderFoes('soda',s); spawnBorderFoes('fries',f); spawnBorderFoes('burger',b);
+}
+function spawnBorderFoes(type,count){
+  for(let i=0;i<count;i++){
+    let x,y;
+    if(Math.random()<.5){ x=Math.random()<.5?60:mapWidth-60; y=Math.random()*mapHeight; }
+    else { x=Math.random()*mapWidth; y=Math.random()<.5?60:mapHeight-60; }
+    const e={x:x,y:y,type:type,angle:0,shootTimer:Math.random()*60,knockbackX:0,knockbackY:0,
+      targetPreference:Math.random()<.5?'core':'player'};
+    if(type==='donut'){ e.hp=35;e.maxHp=35;e.radius=18;e.speed=2.0;e.color='#ff72c2';e.shootCooldown=90;e.scoreVal=100; }
+    else if(type==='soda'){ e.hp=50;e.maxHp=50;e.radius=22;e.speed=1.3;e.color='#61d7ff';e.shootCooldown=120;e.scoreVal=150; }
+    else if(type==='fries'){ e.hp=45;e.maxHp=45;e.radius=20;e.speed=1.5;e.color='#ffdd53';e.shootCooldown=130;e.scoreVal=200; }
+    else { e.hp=80;e.maxHp=80;e.radius=25;e.speed=2.4;e.color='#c98a58';e.shootCooldown=150;e.scoreVal=300;
+      e.chargeState=0;e.chargeTimer=0;e.targetPreference='core'; }
+    Enemies.push(e);
+  }
+}
+function spawnBoss(){
+  Enemies.push({x:mapWidth/2,y:120,radius:65,type:'boss',hp:1000,maxHp:1000,speed:1.2,color:'#7e22ce',
+    angle:0,shootTimer:0,scoreVal:2000,actionTimer:0,actionType:0,knockbackX:0,knockbackY:0,
+    isBoss:true,targetPreference:'core'});
+}
+function checkLevelClear(){
+  if(Enemies.length||levelIsCleared) return;
+  levelIsCleared=true;
+  addLog('🎉 Wave Defense Successful! The Organic Core has stabilized.','health-tip');
+  spawnLootChest();
+  if(activeFloor===1&&activeWave===2&&floor1Damageless) completeObjective('untouched');
+  if(activeFloor===1&&activeWave===2) completeObjective('shield');
+  if(activeFloor<3){
+    if(activeWave===1){ activeWave=2; } else { activeWave=1; activeFloor++; }
+    setTimeout(()=>{ addLog('🌀 A portal manifested north of the Core. Step in and press E to advance!','system');
+      portalActive=true; Portal={x:mapWidth/2,y:mapHeight/2-120,radius:32}; },1500);
+  }else{
+    completeObjective('boss');
+    if(core.hp>=core.maxHp) completeObjective('flawless');
+    isVictory=true; showVictoryScreen();
+  }
+}
+function spawnLootChest(){
+  audio.playChestOpen();
+  LootChests.push({x:mapWidth/2+(Math.random()-.5)*120,y:mapHeight/2+120,radius:22,opened:false});
+  addLog('🎁 A supply drop landed! Press E for gear & Core restoratives.','system');
+}
+function openChest(chest){
+  chest.opened=true; createExplosion(chest.x,chest.y,'gold',18); audio.playChestOpen();
+  const unowned=['carrot','broccoli','banana'].filter(w=>player.weapons.indexOf(w)<0);
+  if(unowned.length){
+    const w=unowned[Math.floor(Math.random()*unowned.length)];
+    player.weapons.push(w);
+    addLog('🔓 UNLOCKED WEAPON: '+WEAPONS[w].emoji+' '+WEAPONS[w].name+'! Press Q to rotate.','health-tip');
+    triggerFloatingText('+'+WEAPONS[w].name,chest.x,chest.y-30,'#00f0ff',18);
+  }
+  for(let i=0;i<8;i++) spawnCollectible('vitamin',chest.x,chest.y);
+  spawnCollectible('core-heal',chest.x,chest.y);
+  spawnCollectible('water',chest.x-25,chest.y);
+  checkObjectives();
+}
+function spawnCollectible(type,x,y){
+  Collectibles.push({x:x+(Math.random()-.5)*40,y:y+(Math.random()-.5)*40,type:type,
+    radius:type==='core-heal'?14:9,bounceTimer:Math.random()*Math.PI*2});
+}
+
+/* ============================================================
+   8. INPUT
+   ============================================================ */
+window.addEventListener('keydown',e=>{
+  if(document.activeElement===codeInput||(document.activeElement&&document.activeElement.tagName==='INPUT')) return;
+  keys[e.key.toLowerCase()]=true;
+  if(e.key>='1'&&e.key<='4'){ const i=parseInt(e.key)-1; if(player.weapons.length>i) selectWeapon(i); }
+  if(e.key.toLowerCase()==='q'&&player.weapons.length) selectWeapon((player.activeWeaponIdx+1)%player.weapons.length);
+  if(e.key.toLowerCase()==='e') handleInteract();
+  if(e.key==='Escape') togglePause();
+  if(e.key===' ') e.preventDefault();
+});
+window.addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
+function selectWeapon(i){ player.activeWeaponIdx=i;
+  addLog('Equipped: '+WEAPONS[player.weapons[i]].emoji+' '+WEAPONS[player.weapons[i]].name,'system'); }
+function handleInteract(){
+  LootChests.forEach(c=>{ if(!c.opened&&Math.hypot(player.x-c.x,player.y-c.y)<player.radius+c.radius+15) openChest(c); });
+  if(portalActive&&Portal&&Math.hypot(player.x-Portal.x,player.y-Portal.y)<player.radius+Portal.radius) enterPortal();
+}
+function enterPortal(){
+  portalActive=false; Portal=null; createExplosion(player.x,player.y,'#00f0ff',24); audio.playDash();
+  addLog('🌀 Vaulting through the core portal... entering a deeper sector!','system');
+  player.x=mapWidth/2; player.y=mapHeight/2+150; generateWave();
+}
+canvas.addEventListener('mousemove',e=>{
+  const r=canvas.getBoundingClientRect();
+  mouse.x=(e.clientX-r.left)*(canvas.width/r.width);
+  mouse.y=(e.clientY-r.top)*(canvas.height/r.height);
+});
+canvas.addEventListener('mousedown',e=>{ if(e.button===0) mouse.click=true; });
+window.addEventListener('mouseup',e=>{ if(e.button===0) mouse.click=false; });
+
+/* ============================================================
+   9. RUN LIFECYCLE
+   ============================================================ */
+function restartGame(){
+  isPlaying=true; isPaused=false; isGameOver=false; isVictory=false;
+  gameScore=0; vitaminsHarvested=0; enemiesKilledCount=0;
+  activeFloor=1; activeWave=1; floor1Damageless=true;
+  cheatUsedThisRun=CHEATS.some(c=>cheat[c.id]);
+  player.hp=6; player.armor=5; player.energy=150; player.weapons=['apple']; player.activeWeaponIdx=0;
+  player.x=mapWidth/2; player.y=mapHeight/2+150; player.dashCooldown=0; player.dashTimer=0;
+  player.speed=cheat.speed?player.baseSpeed*2.5:player.baseSpeed;
+  core.hp=core.maxHp;
+  Projectiles=[];EnemyProjectiles=[];Enemies=[];Collectibles=[];Particles=[];
+  LootChests=[];GroundHazards=[];FloatingTexts=[];
+  resetObjectiveUI(); generatePillars(); generateWave(); hideAllScreens();
+  addLog('⚔️ Defense initiated for '+(currentUser?currentUser.name:'GUEST')+'. Keep the Core safe! Dev: Jae Ian Java.','system');
+  if(cheatUsedThisRun) flagCheatRun();
+  audio.init(); audio.startMusic();
+  if(!loopStarted){ loopStarted=true; tick(); }
+}
+function togglePause(){
+  if(!isPlaying||isGameOver||isVictory) return;
+  isPaused=!isPaused;
+  if(isPaused){
+    document.getElementById('pause-fact').innerText='"'+nutritionTips[Math.floor(Math.random()*nutritionTips.length)]+'"';
+    showScreen('pauseScreen'); audio.setMute(true);
+  }else{
+    hideAllScreens();
+    if(!document.getElementById('btn-mute').classList.contains('muted')) audio.setMute(false);
+  }
+}
+function commitRun(won){
+  const integrity=Math.round(core.hp/core.maxHp*100);
+  if(!currentUser){ addLog('🎭 Guest run — nothing banked. Sign in to rank on Top Players!','system'); return; }
+  const p=currentUser;
+  p.runs++; p.totalScore+=gameScore; p.enemiesPurged+=enemiesKilledCount; p.vitamins+=vitaminsHarvested;
+  if(won) p.wins++;
+  if(cheatUsedThisRun){ p.cheatRuns++; addLog('⚠️ Flagged run — score & credits not banked.','danger'); }
+  else{
+    p.credits+=runCredits;
+    if(gameScore>p.bestScore) p.bestScore=gameScore;
+    if(runCredits>p.bestCredits) p.bestCredits=runCredits;
+    if(integrity>p.bestCoreIntegrity) p.bestCoreIntegrity=integrity;
+    addLog('★ Banked '+runCredits+' credits. Lifetime bank: ★'+p.credits,'credit');
+  }
+  persistUser(); refreshAccountUI();
+}
+function triggerGameOver(reason){
+  if(isGameOver) return;
+  isPlaying=false; isGameOver=true; audio.stopMusic();
+  const tips={sugar:"Excess sugar (donuts/sodas) triggers pancreatic exhaustion, destroying cellular insulin gates.",
+    sodium:"Excessive sodium rigidifies vascular capillaries, bursting shielding fibers under pressure.",
+    core:"THE CELL CORE COLLAPSED! Processed fats overran the center. Safeguard nutrition for cellular harmony.",
+    lipid:"Saturated burger fats deposit LDL on arterial walls, blocking nutrient lines."};
+  if(reason==='core') document.getElementById('gameOverSubtitle').innerText='CELL CORE COLLAPSED';
+  document.getElementById('autopsy-text').innerText='"'+(tips[reason]||tips.lipid)+'"';
+  document.getElementById('gov-stats').innerText='Player: '+(currentUser?currentUser.name:'Guest')+
+    ' | Score: '+gameScore+' | Foes Purged: '+enemiesKilledCount+
+    ' | Core Health: '+Math.round(core.hp/core.maxHp*100)+'% | Credits this run: ★'+runCredits;
+  showScreen('gameOverScreen');
+  addLog('💀 CRUSADE FAILED. Autopsy: '+String(reason).toUpperCase()+' DAMAGE.','danger');
+  commitRun(false);
+}
+function showVictoryScreen(){
+  isPlaying=false; audio.stopMusic();
+  document.getElementById('vic-player').innerText=currentUser?currentUser.name:'Guest';
+  document.getElementById('vic-score').innerText=gameScore;
+  document.getElementById('vic-core-integrity').innerText=Math.round(core.hp/core.maxHp*100)+'%';
+  document.getElementById('vic-enemies').innerText=enemiesKilledCount+' invaders';
+  document.getElementById('vic-credits').innerText=runCredits+' CR';
+  showScreen('victoryScreen');
+  addLog('🏆 BATTLE SUCCESS! Jae Ian Java\'s Arena Defense Core holds strong!','health-tip');
+  commitRun(true);
+}
+
+/* ============================================================
+   10. UPDATE
+   ============================================================ */
+function update(){
+  if(!isPlaying||isPaused) return;
+  if(player.invulnTimer>0){ player.invulnTimer--; if(player.invulnTimer<=0) player.isInvulnerable=false; }
+  if(player.armorRegenCooldown>0) player.armorRegenCooldown--;
+  else if(player.armor<player.maxArmor){ player.armor++;
+    triggerFloatingText('+1 Shield',player.x,player.y-25,'#94a3b8',12); player.armorRegenCooldown=120; }
+  if(cheat.shield&&core.hp<core.maxHp) core.hp=Math.min(core.maxHp,core.hp+0.5);
+  core.pulseTimer+=.05;
+
+  let dx=0,dy=0;
+  if(keys['w']||keys['arrowup']) dy=-1;
+  if(keys['s']||keys['arrowdown']) dy=1;
+  if(keys['a']||keys['arrowleft']) dx=-1;
+  if(keys['d']||keys['arrowright']) dx=1;
+  if(dx&&dy){ const l=Math.hypot(dx,dy); dx/=l; dy/=l; }
+  if(player.dashCooldown>0) player.dashCooldown--;
+  if(keys[' ']&&(player.dashCooldown===0||cheat.dash)&&player.dashTimer===0&&(dx||dy)){
+    audio.playDash(); player.dashTimer=15; player.dashCooldown=cheat.dash?0:90;
+    player.dashDirX=dx; player.dashDirY=dy; player.isInvulnerable=true; player.invulnTimer=15;
+  }
+  let mx,my;
+  if(player.dashTimer>0){ player.dashTimer--; mx=player.dashDirX*player.dashSpeed; my=player.dashDirY*player.dashSpeed;
+    Particles.push({x:player.x,y:player.y,vx:0,vy:0,radius:player.radius*.8,color:'rgba(255,255,255,.4)',alpha:.6,decay:.05});
+  }else{ mx=dx*player.speed; my=dy*player.speed; }
+  player.x=Math.max(player.radius+20,Math.min(player.x+mx,mapWidth-player.radius-20));
+  player.y=Math.max(player.radius+20,Math.min(player.y+my,mapHeight-player.radius-20));
+
+  Pillars.forEach(p=>{ const d=Math.hypot(player.x-p.x,player.y-p.y), m=player.radius+p.radius;
+    if(d<m){ const a=Math.atan2(player.y-p.y,player.x-p.x); player.x=p.x+Math.cos(a)*m; player.y=p.y+Math.sin(a)*m; } });
+  const dCore=Math.hypot(player.x-core.x,player.y-core.y), mCore=player.radius+core.radius;
+  if(dCore<mCore){ const a=Math.atan2(player.y-core.y,player.x-core.x);
+    player.x=core.x+Math.cos(a)*mCore; player.y=core.y+Math.sin(a)*mCore; }
+
+  cameraX=Math.max(0,Math.min(player.x-canvas.width/2,mapWidth-canvas.width));
+  cameraY=Math.max(0,Math.min(player.y-canvas.height/2,mapHeight-canvas.height));
+  mouse.worldX=mouse.x+cameraX; mouse.worldY=mouse.y+cameraY;
+
+  if(cheat.aimbot&&Enemies.length){
+    let best=null,bd=1e9;
+    Enemies.forEach(e=>{ const d=Math.hypot(e.x-player.x,e.y-player.y); if(d<bd){bd=d;best=e;} });
+    if(best) player.angle=Math.atan2(best.y-player.y,best.x-player.x);
+  } else player.angle=Math.atan2(mouse.worldY-player.y,mouse.worldX-player.x);
+
+  if(player.energy<player.maxEnergy&&Math.random()<.05) player.energy=Math.min(player.maxEnergy,player.energy+1);
+  if(mouse.click) fireActiveWeapon();
+
+  /* player projectiles */
+  for(let i=Projectiles.length-1;i>=0;i--){
+    const p=Projectiles[i]; p.x+=p.vx; p.y+=p.vy;
+    if(p.type==='banana'){ p.timer--;
+      if(p.timer<=0){ const a=Math.atan2(player.y-p.y,player.x-p.x);
+        p.vx=Math.cos(a)*p.speed; p.vy=Math.sin(a)*p.speed;
+        if(Math.hypot(p.x-player.x,p.y-player.y)<player.radius+10){ Projectiles.splice(i,1); continue; } } }
+    if(p.x<20||p.x>mapWidth-20||p.y<20||p.y>mapHeight-20){ createExplosion(p.x,p.y,p.color,6); Projectiles.splice(i,1); continue; }
+    let hitPillar=false;
+    Pillars.forEach(pl=>{ if(Math.hypot(p.x-pl.x,p.y-pl.y)<pl.radius) hitPillar=true; });
+    if(hitPillar){ createExplosion(p.x,p.y,p.color,6); Projectiles.splice(i,1); continue; }
+    let removed=false;
+    for(let e=Enemies.length-1;e>=0;e--){
+      const en=Enemies[e];
+      if(Math.hypot(p.x-en.x,p.y-en.y)<en.radius){
+        const dmg=cheat.kill?99999:p.damage;
+        en.hp-=dmg;
+        const kb=Math.atan2(en.y-p.y,en.x-p.x);
+        en.knockbackX=Math.cos(kb)*5; en.knockbackY=Math.sin(kb)*5;
+        triggerFloatingText('-'+dmg,en.x,en.y-15,'orange',15); audio.playHit();
+        if(p.type==='apple') spawnAppleSplits(p.x,p.y,p.angle,dmg*.4);
+        else if(p.type==='broccoli') triggerAoEExplosion(p.x,p.y,85,dmg*.8);
+        if(p.type!=='carrot'){ Projectiles.splice(i,1); removed=true; break; }
+      }
+    }
+    if(removed) continue;
+  }
+
+  /* hazards */
+  for(let i=GroundHazards.length-1;i>=0;i--){
+    const h=GroundHazards[i]; h.life--;
+    if(h.life<=0){ GroundHazards.splice(i,1); continue; }
+    if(Math.hypot(player.x-h.x,player.y-h.y)<player.radius+h.radius&&!player.isInvulnerable&&Math.random()<.1){
+      inflictPlayerDamage(1,'sodium'); triggerFloatingText('Sodium burn!',player.x,player.y-30,'pink',12); }
+    if(Math.hypot(core.x-h.x,core.y-h.y)<core.radius+h.radius&&Math.random()<.05){
+      damageCore(1,'Core Poisoned!'); }
+  }
+
+  /* enemies */
+  const speedMul=cheat.freeze?0:(cheat.slowmo?.35:1);
+  for(let i=Enemies.length-1;i>=0;i--){
+    const e=Enemies[i];
+    e.x+=e.knockbackX; e.y+=e.knockbackY; e.knockbackX*=.8; e.knockbackY*=.8;
+    let tx=player.x,ty=player.y;
+    if(e.targetPreference==='core'){ tx=core.x; ty=core.y; }
+    const dToPlayer=Math.hypot(player.x-e.x,player.y-e.y);
+    const dToCore=Math.hypot(core.x-e.x,core.y-e.y);
+    const dToTarget=Math.hypot(tx-e.x,ty-e.y);
+    e.angle=Math.atan2(ty-e.y,tx-e.x);
+
+    if(e.type==='boss') updateBossAI(e,speedMul);
+    else if(speedMul>0){
+      if(e.type==='burger'){
+        if(e.chargeState===0){
+          e.x+=Math.cos(e.angle)*e.speed*speedMul; e.y+=Math.sin(e.angle)*e.speed*speedMul;
+          e.shootTimer++;
+          if(e.shootTimer>e.shootCooldown&&dToCore<350){ e.chargeState=1; e.chargeTimer=45;
+            e.chargeTargetX=core.x; e.chargeTargetY=core.y; }
+        }else if(e.chargeState===1){
+          e.chargeTimer--;
+          if(e.chargeTimer<=0){ e.chargeState=2; e.chargeTimer=35;
+            const a=Math.atan2(e.chargeTargetY-e.y,e.chargeTargetX-e.x);
+            e.chargeVx=Math.cos(a)*7.5; e.chargeVy=Math.sin(a)*7.5; audio.playDash(); }
+        }else{
+          e.x+=e.chargeVx*speedMul; e.y+=e.chargeVy*speedMul; e.chargeTimer--;
+          if(dToCore<e.radius+core.radius){ damageCore(60,'-10% Core Integrity');
+            audio.playExplosion(); createExplosion(e.x,e.y,'red',18); e.hp=0; }
+          if(e.chargeTimer<=0){ e.chargeState=0; e.shootTimer=0; }
+        }
+      }else{
+        if(dToTarget>180){ e.x+=Math.cos(e.angle)*e.speed*speedMul; e.y+=Math.sin(e.angle)*e.speed*speedMul; }
+        e.shootTimer++;
+        if(e.shootTimer>=e.shootCooldown){ fireEnemyWeapon(e); e.shootTimer=Math.random()*30; }
+      }
+      if(dToPlayer<e.radius+player.radius){ inflictPlayerDamage(1,'lipid');
+        e.knockbackX=-Math.cos(e.angle)*6; e.knockbackY=-Math.sin(e.angle)*6; }
+      if(dToCore<e.radius+core.radius&&e.type!=='burger'){
+        damageCore(35,'Core Hit!'); audio.playExplosion(); createExplosion(e.x,e.y,'magenta',12); e.hp=0; }
+    }
+    e.x=Math.max(e.radius+20,Math.min(e.x,mapWidth-e.radius-20));
+    e.y=Math.max(e.radius+20,Math.min(e.y,mapHeight-e.radius-20));
+    Pillars.forEach(p=>{ const d=Math.hypot(e.x-p.x,e.y-p.y), m=e.radius+p.radius;
+      if(d<m){ const a=Math.atan2(e.y-p.y,e.x-p.x); e.x=p.x+Math.cos(a)*m; e.y=p.y+Math.sin(a)*m; } });
+    if(e.hp<=0){ handleEnemyDeath(e); Enemies.splice(i,1); checkLevelClear(); }
+  }
+
+  /* enemy projectiles */
+  for(let i=EnemyProjectiles.length-1;i>=0;i--){
+    const ep=EnemyProjectiles[i];
+    const m=cheat.freeze?0:(cheat.slowmo?.4:1);
+    ep.x+=ep.vx*m; ep.y+=ep.vy*m;
+    if(ep.x<15||ep.x>mapWidth-15||ep.y<15||ep.y>mapHeight-15){ EnemyProjectiles.splice(i,1); continue; }
+    if(Math.hypot(ep.x-player.x,ep.y-player.y)<player.radius+ep.radius){
+      inflictPlayerDamage(ep.damage,ep.category); EnemyProjectiles.splice(i,1); continue; }
+    if(Math.hypot(ep.x-core.x,ep.y-core.y)<core.radius+ep.radius){
+      damageCore(10,'-10 Integrity'); audio.playHit(); EnemyProjectiles.splice(i,1); continue; }
+  }
+
+  /* collectibles */
+  const pullRange=cheat.magnet?1e5:180;
+  for(let i=Collectibles.length-1;i>=0;i--){
+    const c=Collectibles[i]; c.bounceTimer+=.08;
+    const d=Math.hypot(player.x-c.x,player.y-c.y);
+    if(d<pullRange){ const a=Math.atan2(player.y-c.y,player.x-c.x);
+      const sp=cheat.magnet?9:6.5; c.x+=Math.cos(a)*sp; c.y+=Math.sin(a)*sp; }
+    if(d<player.radius+c.radius+5){ handlePickup(c); Collectibles.splice(i,1); }
+  }
+  for(let i=Particles.length-1;i>=0;i--){ const p=Particles[i]; p.x+=p.vx; p.y+=p.vy; p.alpha-=p.decay;
+    if(p.alpha<=0) Particles.splice(i,1); }
+  for(let i=FloatingTexts.length-1;i>=0;i--){ const f=FloatingTexts[i]; f.x+=f.vx; f.y+=f.vy; f.life--;
+    if(f.life<=0) FloatingTexts.splice(i,1); }
+}
+function damageCore(amount,label){
+  core.hp=Math.max(0,core.hp-amount);
+  triggerFloatingText(label,core.x,core.y-10,'red',14);
+  if(core.hp<=0) triggerGameOver('core');
+}
+
+/* boss AI */
+function updateBossAI(boss,speedMul){
+  if(speedMul===0) return;
+  boss.actionTimer--;
+  if(boss.actionTimer<=0){
+    boss.actionType=Math.floor(Math.random()*4)+1;
+    boss.actionTimer=160+Math.random()*80;
+    const msgs={1:'🍔 Boss summons a Concentrated Lipid Wave!',2:'🍟 Boss triggers Saturated Bombardment!',
+      3:'🥤 Boss fires a Syrupy Acid Ray at the Core!',4:'💥 Boss charges straight at the Organic Core!'};
+    addLog(msgs[boss.actionType],'danger');
+  }
+  if(boss.actionType===1){
+    if(Math.floor(boss.actionTimer)%35===0){
+      for(let j=0;j<12;j++){ const a=(Math.PI*2/12)*j+boss.actionTimer*.02;
+        EnemyProjectiles.push({x:boss.x,y:boss.y,vx:Math.cos(a)*4.8,vy:Math.sin(a)*4.8,
+          radius:12,damage:1,category:'sugar',color:'#ff72c2'}); }
+      audio.playHit();
+    }
+    boss.x+=Math.cos(boss.actionTimer*.015)*boss.speed*speedMul;
+    boss.y+=Math.sin(boss.actionTimer*.015)*boss.speed*speedMul;
+  }else if(boss.actionType===2){
+    if(Math.floor(boss.actionTimer)%45===0){
+      const tx=core.x+(Math.random()-.5)*120, ty=core.y+(Math.random()-.5)*120;
+      triggerFloatingText('⚠️ CORE BOMB',tx,ty-10,'yellow',13);
+      setTimeout(()=>{ if(!isPlaying||isPaused) return; audio.playExplosion();
+        GroundHazards.push({x:tx,y:ty,radius:55,life:250,type:'salt',color:'#ffdd53'});
+        createExplosion(tx,ty,'#fff',8); },800);
+    }
+  }else if(boss.actionType===3){
+    if(Math.floor(boss.actionTimer)%6===0){
+      const ca=Math.atan2(core.y-boss.y,core.x-boss.x)+Math.sin(boss.actionTimer*.15)*.3;
+      EnemyProjectiles.push({x:boss.x+Math.cos(ca)*50,y:boss.y+Math.sin(ca)*50,
+        vx:Math.cos(ca)*8.5,vy:Math.sin(ca)*8.5,radius:8,damage:1,category:'sugar',color:'#00f0ff'});
+    }
+  }else{
+    if(boss.actionTimer>120) boss.angle=Math.atan2(core.y-boss.y,core.x-boss.x);
+    else if(Math.floor(boss.actionTimer)===120){ boss.chargeVx=Math.cos(boss.angle)*7.5;
+      boss.chargeVy=Math.sin(boss.angle)*7.5; audio.playDash(); }
+    else if(boss.actionTimer>30){
+      boss.x+=(boss.chargeVx||0)*speedMul; boss.y+=(boss.chargeVy||0)*speedMul;
+      if(Math.hypot(core.x-boss.x,core.y-boss.y)<boss.radius+core.radius){
+        damageCore(150,'-25% CORE INTEGRITY'); audio.playExplosion(); createExplosion(boss.x,boss.y,'purple',30);
+        boss.actionTimer=20; boss.chargeVx=-(boss.chargeVx||0)*.4; boss.chargeVy=-(boss.chargeVy||0)*.4; }
+    }
+  }
+}
+
+function inflictPlayerDamage(amt,category){
+  if(cheat.god||player.isInvulnerable||isGameOver) return;
+  player.isInvulnerable=true; player.invulnTimer=40; player.armorRegenCooldown=300;
+  audio.playHit(); triggerScreenShake();
+  if(activeFloor===1) floor1Damageless=false;
+  if(player.armor>0){ player.armor-=amt; if(player.armor<0){ player.hp+=player.armor; player.armor=0; }
+    triggerFloatingText('Shield -'+amt,player.x,player.y-30,'#94a3b8',16); }
+  else { player.hp-=amt; triggerFloatingText('HP -'+amt,player.x,player.y-30,'red',18); }
+  if(player.hp<=0){ player.hp=0; triggerGameOver(category); }
+}
+
+/* firing */
+function fireActiveWeapon(){
+  const now=Date.now();
+  const key=player.weapons[player.activeWeaponIdx], w=WEAPONS[key];
+  const cd=w.cooldown*16.6*(cheat.rapid?.25:1);
+  if(now-lastShotTime<cd) return;
+  if(player.energy<w.energyCost&&!cheat.energy){
+    triggerFloatingText('LOW ENERGY - DRINK WATER!',player.x,player.y-25,'#00f0ff',12); return; }
+  if(!cheat.energy) player.energy-=w.energyCost;
+  lastShotTime=now; audio.playShoot(key);
+  const shots=cheat.triple?3:1;
+  for(let s=0;s<shots;s++){
+    const off=cheat.triple?(s-1)*0.22:0;
+    const a=player.angle+off+(Math.random()-.5)*w.spread;
+    Projectiles.push({x:player.x+Math.cos(player.angle)*22,y:player.y+Math.sin(player.angle)*22,
+      vx:Math.cos(a)*w.speed,vy:Math.sin(a)*w.speed,
+      radius:key==='broccoli'?12:key==='carrot'?7:9,
+      damage:w.damage,speed:w.speed,angle:a,type:key,
+      color:cheat.rainbow?('hsl('+((Date.now()/4)%360)+',100%,60%)'):w.color,
+      life:300,timer:key==='banana'?30:0});
+  }
+  Particles.push({x:player.x,y:player.y,vx:0,vy:0,radius:12,color:w.color,alpha:.7,decay:.1});
+}
+function spawnAppleSplits(x,y,base,dmg){
+  for(let i=0;i<3;i++){ const a=base-0.3+i*0.3;
+    Projectiles.push({x:x,y:y,vx:Math.cos(a)*7.5,vy:Math.sin(a)*7.5,radius:6,
+      damage:Math.round(dmg),speed:7.5,angle:a,type:'apple-wedge',color:'#ffcd53',life:45}); }
+}
+function triggerAoEExplosion(x,y,radius,damage){
+  audio.playExplosion(); createExplosion(x,y,'#39ff14',20);
+  Enemies.forEach(e=>{ const d=Math.hypot(e.x-x,e.y-y);
+    if(d<radius+e.radius){ const dmg=Math.round(damage*(1-d/radius));
+      if(dmg>5){ e.hp-=dmg; triggerFloatingText('-'+dmg,e.x,e.y-15,'lime',16);
+        const a=Math.atan2(e.y-y,e.x-x); e.knockbackX=Math.cos(a)*8; e.knockbackY=Math.sin(a)*8; } } });
+}
+function fireEnemyWeapon(e){
+  if(isPaused) return;
+  if(e.type==='donut'){
+    EnemyProjectiles.push({x:e.x,y:e.y,vx:Math.cos(e.angle)*4.2,vy:Math.sin(e.angle)*4.2,
+      radius:7,damage:1,category:'sugar',color:'#ff72c2'});
+  }else if(e.type==='soda'){
+    for(let j=0;j<3;j++){ const a=e.angle+(j-1)*.15;
+      EnemyProjectiles.push({x:e.x,y:e.y,vx:Math.cos(a)*5.2,vy:Math.sin(a)*5.2,
+        radius:8,damage:1,category:'sugar',color:'#61d7ff'}); }
+  }else if(e.type==='fries'){
+    const tx=core.x+(Math.random()-.5)*80, ty=core.y+(Math.random()-.5)*80;
+    triggerFloatingText('⚠️ BOMB',tx,ty-15,'pink',12);
+    setTimeout(()=>{ if(!isPlaying||isPaused) return; audio.playExplosion();
+      GroundHazards.push({x:tx,y:ty,radius:40,life:180,type:'salt',color:'#ffdd53'}); },750);
+  }
+}
+function handleEnemyDeath(e){
+  createExplosion(e.x,e.y,e.color,16);
+  gameScore+=e.scoreVal||0; enemiesKilledCount++;
+  for(let j=0;j<Math.floor(Math.random()*3)+2;j++) spawnCollectible('vitamin',e.x,e.y);
+  if(Math.random()<.4) spawnCollectible('water',e.x,e.y);
+  if(Math.random()<.12) spawnCollectible('heart',e.x,e.y);
+  const tips={donut:"Donut Raider disintegrated! Enzymes saved from sucrose saturation.",
+    soda:"Soda Slime dehydrated! Sugar molecules neutralised, cell permeability restored.",
+    fries:"Fries Bomber salted away! Capillaries relieved from sodium stress.",
+    burger:"Burger Bruiser tenderized! Core saved from saturated fat lipids.",
+    boss:"THE ULTRA GREASE EMPEROR EXPIRED! Nutritional balance holds!"};
+  addLog(tips[e.type]||'Invader purged.','health-tip');
+  checkObjectives();
+}
+function handlePickup(c){
+  audio.playHeal();
+  if(c.type==='vitamin'){ const v=Math.floor(Math.random()*5)+3; vitaminsHarvested+=v;
+    triggerFloatingText('+'+v+'mg Vitamin',c.x,c.y-15,'gold',14); }
+  else if(c.type==='water'){ player.energy=Math.min(player.maxEnergy,player.energy+40);
+    triggerFloatingText('+40 Hydration',c.x,c.y-15,'#00f0ff',14); }
+  else if(c.type==='heart'){ player.hp=Math.min(player.maxHp,player.hp+1);
+    triggerFloatingText('+1 Player HP',c.x,c.y-15,'lime',15); }
+  else if(c.type==='core-heal'){ core.hp=Math.min(core.maxHp,core.hp+150);
+    triggerFloatingText('+25% Core Integrity',core.x,core.y-10,'#39ff14',16);
+    createExplosion(core.x,core.y,'#39ff14',15);
+    addLog('💚 Restored 25% Core Integrity! Nutrient fibers repairing cellular tissue.','health-tip'); }
+  checkObjectives();
+}
+
+/* ============================================================
+   11. RENDER
+   ============================================================ */
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.save();
+  if(shakeTimer>0){ ctx.translate((Math.random()-.5)*8,(Math.random()-.5)*8); shakeTimer--; }
+  ctx.translate(-cameraX,-cameraY);
+
+  ctx.strokeStyle='#111522'; ctx.lineWidth=2;
+  for(let x=0;x<mapWidth;x+=50){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,mapHeight); ctx.stroke(); }
+  for(let y=0;y<mapHeight;y+=50){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(mapWidth,y); ctx.stroke(); }
+  ctx.lineWidth=12; ctx.strokeStyle='#22283d'; ctx.strokeRect(10,10,mapWidth-20,mapHeight-20);
+  ctx.strokeStyle='rgba(255,51,102,.15)'; ctx.lineWidth=4; ctx.strokeRect(16,16,mapWidth-32,mapHeight-32);
+
+  /* core */
+  ctx.save();
+  const pulse=Math.sin(core.pulseTimer)*4;
+  ctx.fillStyle='rgba(57,255,20,.12)';
+  ctx.beginPath(); ctx.arc(core.x,core.y,core.radius+15+pulse,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='#39ff14'; ctx.lineWidth=3; ctx.setLineDash([8,12]);
+  ctx.beginPath(); ctx.arc(core.x,core.y,core.radius+10+pulse/2,core.pulseTimer,core.pulseTimer+Math.PI*2); ctx.stroke();
+  ctx.setLineDash([]);
+  const cg=ctx.createRadialGradient(core.x-10,core.y-10,5,core.x,core.y,core.radius);
+  cg.addColorStop(0,'#a7f3d0'); cg.addColorStop(.7,'#10b981'); cg.addColorStop(1,'#064e3b');
+  ctx.fillStyle=cg; ctx.shadowBlur=20; ctx.shadowColor='#39ff14';
+  ctx.beginPath(); ctx.arc(core.x,core.y,core.radius,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0; ctx.font='bold 9px "Press Start 2P",monospace'; ctx.fillStyle='#fff'; ctx.textAlign='center';
+  ctx.fillText('CELL CORE',core.x,core.y-2);
+  ctx.fillStyle='#6ee7b7'; ctx.fillText(Math.round(core.hp/core.maxHp*100)+'%',core.x,core.y+12);
+  ctx.restore();
+
+  if(portalActive&&Portal){
+    const b=Math.sin(Date.now()*.005)*5;
+    ctx.save(); ctx.shadowBlur=20; ctx.shadowColor='#00f0ff';
+    ctx.fillStyle='rgba(0,240,255,.15)';
+    ctx.beginPath(); ctx.arc(Portal.x,Portal.y,Portal.radius+b,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='#00f0ff'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.arc(Portal.x,Portal.y,Portal.radius-5,Date.now()*.003,Date.now()*.003+Math.PI*1.5); ctx.stroke();
+    ctx.font='10px "Press Start 2P",monospace'; ctx.fillStyle='#fff'; ctx.textAlign='center';
+    ctx.fillText('PORTAL [E]',Portal.x,Portal.y-Portal.radius-12); ctx.restore();
+  }
+
+  GroundHazards.forEach(h=>{ ctx.save(); ctx.shadowBlur=10; ctx.shadowColor=h.color;
+    ctx.fillStyle='rgba(255,221,83,.15)';
+    ctx.beginPath(); ctx.arc(h.x,h.y,h.radius,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fff';
+    for(let j=0;j<5;j++){ ctx.fillRect(h.x+Math.sin(h.life*.02+j)*(h.radius*.6),
+      h.y+Math.cos(h.life*.01+j)*(h.radius*.6),3,3); } ctx.restore(); });
+
+  Pillars.forEach(p=>{ ctx.save();
+    ctx.fillStyle='rgba(0,0,0,.4)'; ctx.beginPath(); ctx.arc(p.x,p.y+10,p.radius,0,Math.PI*2); ctx.fill();
+    const g=ctx.createRadialGradient(p.x-10,p.y-10,5,p.x,p.y,p.radius);
+    g.addColorStop(0,'#5e688a'); g.addColorStop(.8,'#282e48'); g.addColorStop(1,'#111422');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,p.radius,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='#3d466b'; ctx.lineWidth=3; ctx.stroke();
+    ctx.fillStyle='#1e7a32'; ctx.beginPath(); ctx.arc(p.x+5,p.y-8,p.radius*.4,0,Math.PI*2); ctx.fill(); ctx.restore(); });
+
+  Collectibles.forEach(c=>{ ctx.save(); const b=Math.sin(c.bounceTimer)*4;
+    ctx.font=c.type==='core-heal'?'26px Arial':'22px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.shadowBlur=8; ctx.shadowColor='gold';
+    const icon={vitamin:'⭐',water:'💧',heart:'❤️','core-heal':'💚'}[c.type];
+    ctx.fillText(icon,c.x,c.y+b); ctx.restore(); });
+
+  LootChests.forEach(ch=>{ ctx.save();
+    ctx.fillStyle='rgba(0,0,0,.4)'; ctx.fillRect(ch.x-ch.radius,ch.y,ch.radius*2,10);
+    if(!ch.opened){
+      ctx.fillStyle='#c5a880'; ctx.fillRect(ch.x-20,ch.y-15,40,30);
+      ctx.fillStyle='#8a653c'; ctx.fillRect(ch.x-22,ch.y-20,44,10);
+      ctx.fillStyle='#f59e0b'; ctx.fillRect(ch.x-4,ch.y-6,8,10);
+      ctx.fillStyle='rgba(57,255,20,.4)';
+      ctx.fillRect(ch.x+Math.sin(Date.now()*.01)*25,ch.y-15+Math.cos(Date.now()*.01)*10,4,4);
+      if(Math.hypot(player.x-ch.x,player.y-ch.y)<player.radius+ch.radius+15){
+        ctx.font='10px "Press Start 2P",monospace'; ctx.fillStyle='#fff'; ctx.textAlign='center';
+        ctx.fillText('OPEN [E]',ch.x,ch.y-30); }
+    }else{
+      ctx.fillStyle='#8a653c'; ctx.fillRect(ch.x-20,ch.y-5,40,20);
+      ctx.fillStyle='#c5a880'; ctx.fillRect(ch.x-20,ch.y-18,40,8);
+    } ctx.restore(); });
+
+  Enemies.forEach(e=>{ ctx.save();
+    ctx.fillStyle='rgba(0,0,0,.3)'; ctx.beginPath(); ctx.arc(e.x,e.y+e.radius-3,e.radius*.8,0,Math.PI*2); ctx.fill();
+    if(cheat.freeze){ ctx.globalAlpha=.85; ctx.shadowBlur=14; ctx.shadowColor='#7dd3fc'; }
+    if(e.type==='donut'){
+      ctx.fillStyle='#ff72c2'; ctx.beginPath(); ctx.arc(e.x,e.y,e.radius,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#08090d'; ctx.beginPath(); ctx.arc(e.x,e.y,e.radius*.35,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#ffff4a'; ctx.fillRect(e.x-8,e.y-8,3,3);
+      ctx.fillStyle='#00f0ff'; ctx.fillRect(e.x+8,e.y-6,3,3);
+      ctx.fillStyle='#4aff4a'; ctx.fillRect(e.x-4,e.y+8,3,3);
+    }else if(e.type==='soda'){
+      ctx.fillStyle='#ef4444'; ctx.beginPath();
+      ctx.moveTo(e.x-14,e.y-18); ctx.lineTo(e.x+14,e.y-18); ctx.lineTo(e.x+10,e.y+18); ctx.lineTo(e.x-10,e.y+18);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle='#e2e8f0'; ctx.fillRect(e.x-16,e.y-22,32,5);
+      ctx.strokeStyle='#fff'; ctx.lineWidth=4;
+      ctx.beginPath(); ctx.moveTo(e.x+4,e.y-22); ctx.lineTo(e.x+10,e.y-32); ctx.stroke();
+      ctx.fillStyle='#ffff4a'; ctx.font='8px "Press Start 2P",monospace'; ctx.textAlign='center';
+      ctx.fillText('SUGAR',e.x,e.y+2);
+    }else if(e.type==='fries'){
+      ctx.fillStyle='#b91c1c'; ctx.beginPath();
+      ctx.moveTo(e.x-16,e.y-4); ctx.lineTo(e.x+16,e.y-4); ctx.lineTo(e.x+12,e.y+18); ctx.lineTo(e.x-12,e.y+18);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle='#f59e0b';
+      [[-14,-16,14],[-8,-22,20],[-2,-18,16],[4,-24,22],[10,-15,13]].forEach(f=>ctx.fillRect(e.x+f[0],e.y+f[1],5,f[2]));
+    }else if(e.type==='burger'){
+      ctx.fillStyle='#d97706'; ctx.fillRect(e.x-20,e.y+8,40,8);
+      ctx.fillStyle='#451a03'; ctx.fillRect(e.x-22,e.y+1,44,7);
+      ctx.fillStyle='#fbbf24'; ctx.fillRect(e.x-22,e.y-2,44,3);
+      ctx.fillStyle='#22c55e'; ctx.fillRect(e.x-21,e.y-5,42,3);
+      ctx.fillStyle='#d97706'; ctx.beginPath(); ctx.arc(e.x,e.y-4,20,Math.PI,0); ctx.fill();
+      ctx.fillStyle='red'; ctx.beginPath();
+      ctx.arc(e.x-10,e.y-2,3,0,Math.PI*2); ctx.arc(e.x+10,e.y-2,3,0,Math.PI*2); ctx.fill();
+      if(e.chargeState===1){ ctx.strokeStyle='red'; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.arc(e.x,e.y,e.radius+Math.sin(Date.now()*.05)*5,0,Math.PI*2); ctx.stroke(); }
+    }else if(e.type==='boss'){
+      const b=Math.sin(Date.now()*.005)*6; ctx.save(); ctx.translate(0,b);
+      ctx.fillStyle='#92400e'; ctx.beginPath(); ctx.arc(e.x,e.y+15,e.radius,0,Math.PI); ctx.fill();
+      ctx.fillStyle='#3b1502'; ctx.fillRect(e.x-e.radius-5,e.y,(e.radius+5)*2,16);
+      ctx.fillStyle='#eab308'; ctx.fillRect(e.x-e.radius,e.y+14,e.radius*2,10);
+      ctx.fillStyle='#92400e'; ctx.beginPath(); ctx.arc(e.x,e.y,e.radius,Math.PI,0); ctx.fill();
+      ctx.fillStyle='#fbbf24'; ctx.beginPath();
+      ctx.moveTo(e.x-40,e.y-e.radius+10); ctx.lineTo(e.x-50,e.y-e.radius-20); ctx.lineTo(e.x-20,e.y-e.radius-5);
+      ctx.lineTo(e.x,e.y-e.radius-35); ctx.lineTo(e.x+20,e.y-e.radius-5); ctx.lineTo(e.x+50,e.y-e.radius-20);
+      ctx.lineTo(e.x+40,e.y-e.radius+10); ctx.closePath(); ctx.fill();
+      ctx.fillStyle='#bf5af2'; ctx.shadowBlur=10; ctx.shadowColor='#bf5af2';
+      ctx.beginPath(); ctx.arc(e.x-25,e.y-12,10,0,Math.PI*2); ctx.arc(e.x+25,e.y-12,10,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+      ctx.font='bold 11px "Press Start 2P",monospace'; ctx.fillStyle='#fff'; ctx.textAlign='center';
+      ctx.fillText('ULTRA GREASE EMPEROR',e.x,e.y-e.radius-50);
+    }
+    const hbW=e.radius*1.5;
+    ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(e.x-hbW/2,e.y-e.radius-12,hbW,5);
+    ctx.fillStyle='red'; ctx.fillRect(e.x-hbW/2,e.y-e.radius-12,hbW*Math.max(0,e.hp/e.maxHp),5);
+    ctx.restore(); });
+
+  Projectiles.forEach(p=>{ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle);
+    ctx.shadowBlur=12; ctx.shadowColor=p.color;
+    if(p.type==='apple'||p.type==='apple-wedge'){
+      ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(0,0,p.radius,0,Math.PI,true); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle=p.color; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(0,0,p.radius,0,Math.PI,true); ctx.stroke();
+    }else if(p.type==='carrot'){
+      ctx.fillStyle=p.color; ctx.beginPath();
+      ctx.moveTo(-15,-p.radius); ctx.lineTo(15,0); ctx.lineTo(-15,p.radius); ctx.closePath(); ctx.fill();
+      ctx.fillStyle='#22c55e'; ctx.fillRect(-20,-4,6,8);
+    }else if(p.type==='broccoli'){
+      ctx.fillStyle='#22c55e'; ctx.fillRect(-10,-5,10,10);
+      ctx.fillStyle=p.color; ctx.beginPath();
+      ctx.arc(0,-6,12,0,Math.PI*2); ctx.arc(4,3,10,0,Math.PI*2); ctx.arc(-8,2,10,0,Math.PI*2); ctx.fill();
+    }else{
+      ctx.rotate((Date.now()*.02)%(Math.PI*2));
+      ctx.strokeStyle=p.color; ctx.lineWidth=5; ctx.lineCap='round';
+      ctx.beginPath(); ctx.arc(0,0,p.radius,-.3,Math.PI+.3); ctx.stroke();
+    } ctx.restore(); });
+
+  EnemyProjectiles.forEach(ep=>{ ctx.save(); ctx.shadowBlur=8; ctx.shadowColor=ep.color;
+    ctx.fillStyle=ep.color; ctx.beginPath(); ctx.arc(ep.x,ep.y,ep.radius,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(ep.x,ep.y,ep.radius*.4,0,Math.PI*2); ctx.fill(); ctx.restore(); });
+
+  /* player */
+  ctx.save();
+  const headR=cheat.bighead?player.radius*1.7:player.radius;
+  ctx.fillStyle='rgba(0,0,0,.5)'; ctx.beginPath(); ctx.arc(player.x,player.y+16,player.radius,0,Math.PI*2); ctx.fill();
+  if(player.invulnTimer>0&&Math.floor(player.invulnTimer/4)%2===0){ ctx.shadowBlur=20; ctx.shadowColor='#fff'; }
+  ctx.fillStyle='#dc2626';
+  const flow=Math.sin(Date.now()*.015)*6;
+  ctx.beginPath(); ctx.moveTo(player.x-10,player.y+5); ctx.lineTo(player.x-22+flow,player.y+25);
+  ctx.lineTo(player.x+2+flow,player.y+25); ctx.lineTo(player.x+10,player.y+5); ctx.closePath(); ctx.fill();
+  const pg=ctx.createRadialGradient(player.x-5,player.y-5,4,player.x,player.y,headR);
+  if(cheat.rainbow){ const h=(Date.now()/8)%360;
+    pg.addColorStop(0,'hsl('+h+',100%,75%)'); pg.addColorStop(1,'hsl('+((h+90)%360)+',80%,35%)'); }
+  else { pg.addColorStop(0,'#94a3b8'); pg.addColorStop(.8,'#475569'); pg.addColorStop(1,'#1e293b'); }
+  ctx.fillStyle=pg; ctx.beginPath(); ctx.arc(player.x,player.y,headR,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#0f172a'; ctx.fillRect(player.x-headR*.8,player.y-4,headR*1.6,8);
+  ctx.fillStyle=player.invulnTimer>0?'#ef4444':(player.dashTimer>0?'#eab308':(anyCheatOn()?'#bd5af2':'#00f0ff'));
+  ctx.shadowBlur=10; ctx.shadowColor=ctx.fillStyle;
+  ctx.fillRect(player.x-headR*.65,player.y-2,8,4); ctx.fillRect(player.x+headR*.25,player.y-2,8,4);
+  ctx.restore();
+
+  ctx.save(); ctx.translate(player.x,player.y); ctx.rotate(player.angle);
+  ctx.fillStyle='#64748b'; ctx.beginPath(); ctx.arc(22,10,5,0,Math.PI*2); ctx.fill();
+  ctx.font='18px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(WEAPONS[player.weapons[player.activeWeaponIdx]].emoji,24,0); ctx.restore();
+
+  Particles.forEach(p=>{ ctx.save(); ctx.globalAlpha=Math.max(0,p.alpha); ctx.fillStyle=p.color;
+    ctx.shadowBlur=8; ctx.shadowColor=p.color;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.radius,0,Math.PI*2); ctx.fill(); ctx.restore(); });
+  FloatingTexts.forEach(f=>{ ctx.save();
+    ctx.font='bold '+f.size+'px "Press Start 2P",monospace'; ctx.fillStyle=f.color;
+    ctx.shadowBlur=4; ctx.shadowColor='#000'; ctx.textAlign='center';
+    ctx.globalAlpha=Math.max(0,f.life/f.maxLife); ctx.fillText(f.text,f.x,f.y); ctx.restore(); });
+
+  ctx.restore();
+  drawHUD();
+}
+function anyCheatOn(){ return CHEATS.some(c=>cheat[c.id]); }
+
+function drawHUD(){
+  ctx.textBaseline='middle';
+  ctx.fillStyle='rgba(0,0,0,.5)'; ctx.fillRect(20,15,230,85);
+  ctx.strokeStyle='#29304a'; ctx.lineWidth=2; ctx.strokeRect(20,15,230,85);
+  ctx.font='16px Arial'; ctx.textAlign='left'; ctx.fillStyle='#fff'; ctx.fillText('HP',30,35);
+  for(let j=0;j<player.maxHp;j++) ctx.fillText(j<player.hp?'❤️':'🖤',65+j*26,35);
+  ctx.fillStyle='#fff'; ctx.fillText('SHD',30,60);
+  for(let j=0;j<player.maxArmor;j++) ctx.fillText(j<player.armor?'🛡️':'⚙️',65+j*26,60);
+  ctx.fillStyle='#fff'; ctx.font='13px "Press Start 2P",monospace'; ctx.fillText('NRG',30,85);
+  ctx.fillStyle='#1e293b'; ctx.fillRect(75,80,140,10);
+  ctx.fillStyle='#00f0ff'; ctx.fillRect(75,80,140*Math.max(0,player.energy/player.maxEnergy),10);
+  ctx.fillStyle='#fff'; ctx.font='9px "Press Start 2P",monospace'; ctx.textAlign='center';
+  ctx.fillText(Math.round(player.energy)+'/'+player.maxEnergy,145,86);
+
+  const cw=220, cx=canvas.width/2-cw/2, cy=70;
+  ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(cx-10,cy-25,cw+20,49);
+  ctx.strokeStyle='#29304a'; ctx.strokeRect(cx-10,cy-25,cw+20,49);
+  ctx.fillStyle='#39ff14'; ctx.font='9px "Press Start 2P",monospace'; ctx.textAlign='center';
+  ctx.fillText('🌿 ORGANIC CORE INTEGRITY',canvas.width/2,cy-12);
+  ctx.fillStyle='#1e293b'; ctx.fillRect(cx,cy,cw,14);
+  ctx.fillStyle='#39ff14'; ctx.fillRect(cx,cy,cw*Math.max(0,core.hp/core.maxHp),14);
+  ctx.fillStyle='#fff'; ctx.font='bold 8px "Press Start 2P",monospace';
+  ctx.fillText(Math.round(core.hp/core.maxHp*100)+'% HEALTH',canvas.width/2,cy+8);
+
+  const w=WEAPONS[player.weapons[player.activeWeaponIdx]];
+  const bx=20, by=canvas.height-85;
+  ctx.fillStyle='rgba(21,24,36,.9)'; ctx.fillRect(bx,by,190,65);
+  ctx.strokeStyle='#29304a'; ctx.strokeRect(bx,by,190,65);
+  ctx.font='24px Arial'; ctx.textAlign='left'; ctx.fillStyle='#fff'; ctx.fillText(w.emoji,bx+15,by+32);
+  ctx.font='9px "Press Start 2P",monospace'; ctx.fillText(w.name.toUpperCase(),bx+50,by+20);
+  ctx.fillStyle='#00f0ff'; ctx.fillText('⚡'+w.energyCost,bx+50,by+42);
+  ctx.fillStyle='#ff9900'; ctx.fillText('DMG '+w.damage,bx+105,by+42);
+
+  ctx.fillStyle='rgba(0,0,0,.5)'; ctx.fillRect(canvas.width-250,15,230,78);
+  ctx.strokeStyle='#29304a'; ctx.strokeRect(canvas.width-250,15,230,78);
+  ctx.font='10px "Press Start 2P",monospace'; ctx.textAlign='right'; ctx.fillStyle='#fff';
+  ctx.fillText('SCORE: '+gameScore,canvas.width-32,33);
+  ctx.fillStyle='#39ff14'; ctx.fillText('VITAMINS: '+vitaminsHarvested+'mg',canvas.width-32,53);
+  ctx.fillStyle='#ffd700'; ctx.font='9px "Press Start 2P",monospace';
+  ctx.fillText((currentUser?currentUser.avatar+' '+currentUser.name.toUpperCase():'👤 GUEST')+' ★'+runCredits,canvas.width-32,74);
+
+  ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(canvas.width/2-120,15,240,25);
+  ctx.strokeStyle='#00f0ff'; ctx.strokeRect(canvas.width/2-120,15,240,25);
+  ctx.fillStyle='#fff'; ctx.font='10px "Press Start 2P",monospace'; ctx.textAlign='center';
+  ctx.fillText('FLOOR '+activeFloor+' - WAVE '+activeWave,canvas.width/2,29);
+
+  const cdX=canvas.width-50, cdY=canvas.height-50;
+  ctx.fillStyle='rgba(0,0,0,.6)'; ctx.beginPath(); ctx.arc(cdX,cdY,24,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='#29304a'; ctx.stroke();
+  ctx.fillStyle='#fff'; ctx.font='10px "Press Start 2P",monospace'; ctx.fillText('DASH',cdX,cdY-4);
+  if(player.dashCooldown>0){ ctx.fillStyle='rgba(255,153,0,.4)'; ctx.beginPath(); ctx.moveTo(cdX,cdY);
+    ctx.arc(cdX,cdY,24,-Math.PI/2,-Math.PI/2+Math.PI*2*(player.dashCooldown/90)); ctx.lineTo(cdX,cdY); ctx.fill();
+    ctx.fillStyle='orange'; ctx.font='bold 9px "Press Start 2P",monospace';
+    ctx.fillText(Math.ceil(player.dashCooldown/60),cdX,cdY+12);
+  }else{ ctx.fillStyle='#39ff14'; ctx.font='8px "Press Start 2P",monospace'; ctx.fillText('READY',cdX,cdY+10); }
+
+  if(anyCheatOn()){ ctx.fillStyle='rgba(189,90,242,.45)'; ctx.font='bold 9px "Press Start 2P",monospace';
+    ctx.textAlign='right'; ctx.fillText('👾 CHEATS ON — RUN UNRANKED',canvas.width-25,canvas.height-95); }
+
+  if(activeFloor===3){
+    const boss=Enemies.find(e=>e.isBoss);
+    if(boss){ const bw=500, bx2=canvas.width/2-bw/2, by2=canvas.height-120;
+      ctx.fillStyle='rgba(0,0,0,.8)'; ctx.fillRect(bx2,by2,bw,20);
+      ctx.strokeStyle='red'; ctx.lineWidth=3; ctx.strokeRect(bx2,by2,bw,20);
+      ctx.fillStyle='#dc2626'; ctx.fillRect(bx2,by2,bw*Math.max(0,boss.hp/boss.maxHp),20);
+      ctx.fillStyle='#fff'; ctx.font='10px "Press Start 2P",monospace'; ctx.textAlign='center';
+      ctx.fillText('ULTRA GREASE EMPEROR ['+Math.max(0,Math.round(boss.hp))+'/'+boss.maxHp+']',canvas.width/2,by2+11); }
+  }
+}
+function tick(){ update(); draw(); requestAnimationFrame(tick); }
+
+/* ============================================================
+   12. BUTTONS + BOOT
+   ============================================================ */
+document.getElementById('btn-start-game').onclick=()=>restartGame();
+document.getElementById('btn-resume').onclick=()=>togglePause();
+document.getElementById('btn-restart').onclick=()=>restartGame();
+document.getElementById('btn-victory-restart').onclick=()=>restartGame();
+document.getElementById('btn-gameover-restart').onclick=()=>restartGame();
+document.getElementById('btn-quick-reset').onclick=()=>{ if(confirm('Reset current Crusade progress?')) restartGame(); };
+document.getElementById('btn-pause-menu').onclick=()=>togglePause();
+const muteBtn=document.getElementById('btn-mute');
+muteBtn.onclick=()=>{ const m=muteBtn.classList.toggle('muted'); audio.setMute(m);
+  muteBtn.innerText=m?'🔇 UNMUTE':'🔊 MUTE SOUND'; muteBtn.style.borderColor=m?'#ff3366':'#29304a'; };
+document.querySelectorAll('.codex-item').forEach(i=>i.onclick=()=>{ addLog(i.getAttribute('data-tip'),'health-tip'); audio.init(); audio.playHeal(); });
+
+buildObjectiveUI();
+updateCheatCount();
+if(tryAutoLogin()){ refreshAccountUI(); showScreen('startScreen'); addLog('👤 Auto-signed in as '+currentUser.name+'.','credit'); }
+else { refreshAccountUI(); showScreen('accountScreen'); }
+draw();
+</script>
+</body>
+</html>
